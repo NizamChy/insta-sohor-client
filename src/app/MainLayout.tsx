@@ -3,6 +3,7 @@ import { Toaster } from "sonner";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { VerifyEmailBanner } from "@/features/auth/VerifyEmailBanner";
+import { UsernamePrompt } from "@/features/profile/UsernamePrompt";
 
 export const MainLayout = () => {
   const navigation = useNavigation();
@@ -10,6 +11,7 @@ export const MainLayout = () => {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
+      <UsernamePrompt />
       {navigation.state === "loading" && (
         <div
           role="progressbar"

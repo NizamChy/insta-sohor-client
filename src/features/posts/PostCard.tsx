@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { AuthorName } from "@/components/ui/author-name";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -29,8 +30,8 @@ export const PostCard = ({
         <div className="flex flex-1 flex-col gap-3 p-4">
           <div className="flex items-center gap-2">
             <Avatar src={post.userPhotoURL} name={post.name} className="h-9 w-9" />
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">{post.name}</p>
+            <div className="min-w-0 text-sm">
+              <AuthorName name={post.name} username={post.authorUsername} />
               <p className="text-xs text-muted-foreground">{formatDate(post.timestamp)}</p>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import { Trash2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import { AuthorName } from "@/components/ui/author-name";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -35,7 +36,7 @@ const PostDetail = ({ post }: { post: Post }) => {
             <div className="flex items-center gap-3">
               <Avatar src={post.userPhotoURL} name={post.name} />
               <div className="min-w-0">
-                <p className="truncate font-semibold">{post.name}</p>
+                <AuthorName name={post.name} username={post.authorUsername} />
                 <p className="text-sm text-muted-foreground">{formatDate(post.timestamp)}</p>
               </div>
             </div>

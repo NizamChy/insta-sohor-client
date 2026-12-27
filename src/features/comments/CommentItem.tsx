@@ -1,5 +1,6 @@
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { AuthorName } from "@/components/ui/author-name";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -17,7 +18,7 @@ export const CommentItem = ({ comment }: { comment: Comment }) => {
     <Card className="flex gap-3 p-3">
       <Avatar src={comment.photo} name={comment.name} />
       <div className="min-w-0 flex-1">
-        <p className="truncate font-semibold">{comment.name}</p>
+        <AuthorName name={comment.name} username={comment.authorUsername} />
         <p className="text-xs text-muted-foreground">{formatDate(comment.timestamp)}</p>
         <p className="mt-2 whitespace-pre-line break-words">{comment.comment}</p>
       </div>

@@ -11,7 +11,8 @@ A social web app where people share posts with a photo, comment on each other's 
 - Comment on other people's posts
 - Save posts to a wishlist
 - Search by title, filter by category, load more as you go
-- Featured list and a simple profile page
+- Featured list
+- Profiles: a username, bio and photo, with a public page at `/u/username`
 - Responsive layout for phone, tablet and desktop, with loading, empty and error states
 
 ## Tech stack
@@ -105,7 +106,7 @@ firebase deploy --only hosting
 
 ## Roadmap
 
-User profiles with usernames and photo upload, likes, follows and a personal feed.
+Photo and text posts, likes, follows and a personal feed.
 
 ## Author
 

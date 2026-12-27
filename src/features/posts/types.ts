@@ -7,6 +7,7 @@ export interface Post {
   descriptionDetail: string;
   name: string;
   userPhotoURL: string;
+  authorUsername?: string;
   timestamp: string;
   // Set by the server for the logged-in author.
   isMine: boolean;

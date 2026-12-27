@@ -41,6 +41,7 @@ export const router = createBrowserRouter([
           { path: "/", element: <HomePage /> },
           page("/allblogs", () => import("@/features/posts/AllPostsPage")),
           page("/featured", () => import("@/features/posts/FeaturedPage")),
+          page("/u/:username", () => import("@/features/profile/UserPage")),
           page("/login", () => import("@/features/auth/LoginPage")),
           page("/register", () => import("@/features/auth/RegisterPage")),
           privatePage("/addblog", () => import("@/features/posts/NewPostPage")),
