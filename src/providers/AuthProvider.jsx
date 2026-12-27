@@ -23,20 +23,15 @@ const AuthProvider = ({children}) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const createUser = (email, password) => {
-    setLoading(true);
-    return createUserWithEmailAndPassword(auth, email, password);
-  }
+  // Updating a profile changes the same user object, so React has to be told.
+  const [, setProfileVersion] = useState(0);
+  const refreshUser = () => setProfileVersion((version) => version + 1);
 
-  const signIn = (email, password) => {
-    setLoading(true);
-    return signInWithEmailAndPassword(auth, email, password);
-  }
-
-  const logOut = () => {
-    setLoading(true);
-    return signOut(auth);
-  }
+  // Only the first load uses `loading`: a failed login never reaches onAuthStateChanged,
+  // so setting it here would leave private pages spinning forever.
+  const createUser = (email, password) => createUserWithEmailAndPassword(auth, email, password);
+  const signIn = (email, password) => signInWithEmailAndPassword(auth, email, password);
+  const logOut = () => signOut(auth);
 
   // Back from the Google redirect: go to the page the visitor was heading for.
   useEffect(() => {
@@ -69,7 +64,8 @@ const AuthProvider = ({children}) => {
     loading,
     createUser,
     signIn,
-    logOut
+    logOut,
+    refreshUser
 
   }
 

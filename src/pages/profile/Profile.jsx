@@ -1,29 +1,21 @@
 import { useContext } from "react";
+import { Link } from "react-router-dom";
 import { AuthContext } from "../../providers/AuthProvider";
-
-
+import Avatar from "../../components/ui/Avatar";
 
 const Profile = () => {
-
-  const {user} = useContext(AuthContext);
-
-
-
+  const { user } = useContext(AuthContext);
 
   return (
-    <div className="container mx-auto mt-8">
-      <div className="bg-white p-8 rounded-lg shadow-md">
-        <div className="flex items-center justify-center mb-4">
-          <img
-            src={user?.photoURL}
-            alt="User's Profile"
-            className="rounded-full h-20 w-20 object-cover"
-          />
-        </div>
-        <div className="text-center mb-4">
-          <h2 className="text-2xl font-bold">{user?.displayName}</h2>
-          <p className="text-gray-500">{user?.email}</p>
-          {/* <p className="text-gray-500">{user.dob}</p> */}
+    <div className="mx-auto max-w-md">
+      <h1 className="page-title">My Profile</h1>
+      <div className="card-surface flex flex-col items-center gap-2 p-8 text-center">
+        <Avatar src={user?.photoURL} name={user?.displayName} className="h-24 w-24" />
+        <h2 className="break-words text-2xl font-bold">{user?.displayName || "No name yet"}</h2>
+        <p className="break-all text-gray-500">{user?.email}</p>
+        <div className="mt-4 flex gap-3">
+          <Link to="/addblog" className="btn btn-brand btn-sm">New post</Link>
+          <Link to="/wishlist" className="btn btn-outline btn-sm">Wishlist</Link>
         </div>
       </div>
     </div>

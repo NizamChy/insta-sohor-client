@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 
 import Swal from "sweetalert2";
+import { Link } from "react-router-dom";
+import PostGrid from "../../components/post/PostGrid";
+import { EmptyState, Spinner } from "../../components/ui/States";
 import WishlistItem from "./WishlistItem";
 import { api } from "../../api";
 
@@ -40,15 +43,19 @@ const Wishlist = () => {
 
   return (
     <div>
-      <div>
-        <h2 className="lg:text-2xl text-center font-semibold m-3">
-          {status === "loading" && "Loading your wishlist..."}
-          {status === "error" && "Your wishlist could not be loaded. Please try again."}
-          {status === "ready" && `Wishlist : ${wishlistItems.length} posts`}
-        </h2>
-      </div>
+      <h1 className="page-title">
+        Wishlist{status === "ready" && wishlistItems.length > 0 && ` (${wishlistItems.length})`}
+      </h1>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3">
+      {status === "loading" && <Spinner label="Loading your wishlist" />}
+      {status === "error" && <EmptyState title="Your wishlist could not be loaded. Please try again." />}
+      {status === "ready" && wishlistItems.length === 0 && (
+        <EmptyState title="Nothing saved yet">
+          <Link to="/allblogs" className="btn btn-brand btn-sm">Browse posts</Link>
+        </EmptyState>
+      )}
+
+      <PostGrid>
         {wishlistItems.map((wishlistItem) => (
           <WishlistItem
             key={wishlistItem._id}
@@ -56,7 +63,7 @@ const Wishlist = () => {
             handleRemove={handleRemove}
           />
         ))}
-      </div>
+      </PostGrid>
     </div>
   );
 };

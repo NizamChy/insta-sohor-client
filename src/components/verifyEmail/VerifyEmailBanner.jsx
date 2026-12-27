@@ -25,7 +25,7 @@ const VerifyEmailBanner = () => {
       .catch(() => setNote("Could not send it now. Please try again later."));
 
   return (
-    <div role="alert" className="alert alert-warning justify-center my-2 text-sm">
+    <div role="alert" className="alert alert-warning mb-4 flex flex-wrap justify-center gap-2 text-sm">
       <span>Verify your email to post and comment.</span>
       <button type="button" onClick={resend} className="link font-semibold">
         Resend link
