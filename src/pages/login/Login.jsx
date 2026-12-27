@@ -71,7 +71,7 @@ const Login = () => {
                 Login to connect with us.
               </h1>
 
-              <img className="w-[96%] h-[96%] mt-3" src="/images/Login.gif" alt="" />
+              <img className="w-[96%] h-[96%] mt-3" src="/images/Login.webp" alt="" />
             </div>
             <div className="card flex-shrink-0 w-full max-w-sm shadow-2xl bg-base-100">
               <form onSubmit={handleSignin} className="card-body">

@@ -111,7 +111,7 @@ const Register = () => {
               </h1>
               <img
                 className="w-[96%] h-[96%] mt-3"
-                src="/images/Login.gif"
+                src="/images/Login.webp"
                 alt=""
               />
             </div>

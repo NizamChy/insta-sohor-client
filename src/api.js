@@ -42,3 +42,8 @@ export const load = (path) =>
   api(path).catch((error) => {
     throw new Response(error.message, { status: error.status || 503 });
   });
+
+export const PAGE_SIZE = 9;
+
+export const postsPath = ({ page = 1, limit = PAGE_SIZE, category = "All", search = "" } = {}) =>
+  `/allposts?${new URLSearchParams({ page, limit, category, search })}`;
