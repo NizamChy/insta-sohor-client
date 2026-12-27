@@ -12,10 +12,8 @@ const RecentBlogs = () => {
     );
   }
 
-  // Newest first
-  const posts = [...loaded].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-
-  const recentPosts = posts.slice(0, 6);
+  // The server sends them newest first.
+  const recentPosts = loaded.posts;
 
   return (
     <div>

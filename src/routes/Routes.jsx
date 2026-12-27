@@ -4,18 +4,15 @@ import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../layout/MainLayout";
 import Home from "../pages/home/Home";
 import ErrorPage from "../pages/errorPage/ErrorPage";
-import Login from "../pages/login/Login";
-import Register from "../pages/register/Register";
-import AddBlog from "../pages/addBlog/AddBlog";
-import AllBlogs from "../pages/allBlogs/AllBlogs";
-import Featured from "../pages/featured/Featured";
-import Wishlist from "../pages/wishlist/Wishlist";
-import PostDetail from "../pages/postDetail/PostDetail";
-import UpdateBlog from "../pages/updateBlog/UpdateBlog";
 import PrivateRoute from "./PrivateRoute";
-import Comment from "../pages/postDetail/Comment";
-import Profile from "../pages/profile/Profile";
-import { load } from "../api";
+import { load, postsPath } from "../api";
+
+const page = (importPage) => async () => ({ Component: (await importPage()).default });
+
+const privatePage = (importPage) => async () => {
+  const { default: Page } = await importPage();
+  return { element: <PrivateRoute><Page /></PrivateRoute> };
+};
 
 const router = createBrowserRouter([
   {
@@ -32,55 +29,55 @@ const router = createBrowserRouter([
         path: "/",
         element: <Home></Home>,
         // The rest of the home page still shows when the posts cannot be loaded.
-        loader: () => load("/allposts").catch(() => null),
+        loader: () => load(postsPath({ limit: 6 })).catch(() => null),
       },
       {
         path: "/addblog",
-        element: <PrivateRoute><AddBlog></AddBlog></PrivateRoute>,
+        lazy: privatePage(() => import("../pages/addBlog/AddBlog")),
       },
       {
         path: "/updateblog/:id",
-        element: <PrivateRoute><UpdateBlog></UpdateBlog></PrivateRoute>,
+        lazy: privatePage(() => import("../pages/updateBlog/UpdateBlog")),
         loader: ({ params }) =>
           load(`/allposts/${params.id}`),
       },
       {
         path: "/allblogs",
-        element: <AllBlogs></AllBlogs>,
-        loader: () => load("/allposts"),
+        lazy: page(() => import("../pages/allBlogs/AllBlogs")),
+        loader: () => load(postsPath()),
       },
       {
         path: "/featured",
-        element: <Featured></Featured>,
+        lazy: page(() => import("../pages/featured/Featured")),
         loader: () => load("/allposts"),
       },
       {
         path: "/wishlist",
-        element: <PrivateRoute><Wishlist></Wishlist></PrivateRoute>,
+        lazy: privatePage(() => import("../pages/wishlist/Wishlist")),
       },
 
       {
         path: "/register",
-        element: <Register></Register>,
+        lazy: page(() => import("../pages/register/Register")),
       },
       {
         path: "/profile",
-        element: <PrivateRoute><Profile></Profile></PrivateRoute>,
+        lazy: privatePage(() => import("../pages/profile/Profile")),
       },
       {
         path: "/login",
-        element: <Login></Login>,
+        lazy: page(() => import("../pages/login/Login")),
       },
       {
         path: "/allposts/:id", // Add the new route for post detail
-        element: <PrivateRoute><PostDetail></PostDetail></PrivateRoute>,
+        lazy: privatePage(() => import("../pages/postDetail/PostDetail")),
         loader: ({ params }) =>
           load(`/allposts/${params.id}`),
           
       },  
       {
         path: "/comment",
-        element: <PrivateRoute>   <Comment></Comment>     </PrivateRoute>,
+        lazy: privatePage(() => import("../pages/postDetail/Comment")),
         loader: () => load("/comment"),
       },     
         ],

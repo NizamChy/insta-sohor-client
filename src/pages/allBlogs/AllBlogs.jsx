@@ -2,41 +2,75 @@
 
 import { useLoaderData } from "react-router-dom";
 import Postcard from "./Postcard";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { api, postsPath, PAGE_SIZE } from "../../api";
 
 const AllBlogs = () => {
-  const posts = useLoaderData();
+  const firstPage = useLoaderData();
+  const [result, setResult] = useState(firstPage);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchTitle, setSearchTitle] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  // Only the answer to the latest request is shown.
+  const latest = useRef(0);
 
-  // Function to handle category selection
+  const fetchPage = (page) => {
+    const id = ++latest.current;
+    setBusy(true);
+    setError("");
+    api(postsPath({ page, category: selectedCategory, search: searchTitle }))
+      .then((next) => {
+        if (id !== latest.current) return;
+        setResult((current) =>
+          page === 1
+            ? next
+            : {
+                total: next.total,
+                // A post added meanwhile shifts the pages, so skip repeats.
+                posts: [
+                  ...current.posts,
+                  ...next.posts.filter((post) => !current.posts.some((shown) => shown._id === post._id)),
+                ],
+              }
+        );
+      })
+      .catch((failure) => {
+        if (id === latest.current) setError(failure.message);
+      })
+      .finally(() => {
+        if (id === latest.current) setBusy(false);
+      });
+  };
+
+  useEffect(() => {
+    if (selectedCategory === "All" && !searchTitle.trim()) {
+      latest.current++;
+      setBusy(false);
+      setError("");
+      setResult(firstPage);
+      return;
+    }
+    // Wait until typing pauses.
+    const timer = setTimeout(() => fetchPage(1), 300);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedCategory, searchTitle, firstPage]);
+
   const handleCategoryChange = (event) => {
     setSelectedCategory(event.target.value);
   };
 
-   // Function to handle search title input
-   const handleSearchTitleChange = (event) => {
+  const handleSearchTitleChange = (event) => {
     setSearchTitle(event.target.value);
   };
 
-  // Filter posts based on the selected category
-  // const filteredPosts = selectedCategory === "All"
-  //   ? posts
-  //   : posts.filter(post => post.category === selectedCategory);
-
-  // Filter posts based on the selected category and search title
-  const filteredPosts = posts.filter((post) => {
-    const categoryMatch =
-      selectedCategory === "All" || post.category === selectedCategory;
-    const titleMatch = (post.title ?? "").toLowerCase().includes(searchTitle.toLowerCase());
-    return categoryMatch && titleMatch;
-  });
-
+  const { posts, total } = result;
 
   return (
     <div>
       <h2 className="lg:text-2xl text-center font-semibold mb-6">
-        All Blogs: {filteredPosts.length}
+        All Blogs: {total}
       </h2>
 
       {/* search section  */}
@@ -139,10 +173,24 @@ const AllBlogs = () => {
       {/* search section end */}
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3">
-        {filteredPosts.map((post) => (
+        {posts.map((post) => (
           <Postcard key={post._id} post={post}></Postcard>
         ))}
       </div>
+
+      {error && <p role="alert" className="text-center text-red-500 my-4">{error}</p>}
+      {posts.length < total && (
+        <div className="text-center my-8">
+          <button
+            type="button"
+            className="btn btn-outline"
+            disabled={busy}
+            onClick={() => fetchPage(Math.floor(posts.length / PAGE_SIZE) + 1)}
+          >
+            {busy ? "Loading..." : "Load more"}
+          </button>
+        </div>
+      )}
     </div>
   );
 };
