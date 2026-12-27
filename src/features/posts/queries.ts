@@ -1,10 +1,4 @@
-import {
-  keepPreviousData,
-  useInfiniteQuery,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/useAuth";
 import {
   createPost,
@@ -14,6 +8,7 @@ import {
   PAGE_SIZE,
   setLike,
   updatePost,
+  type Feed,
   type PostValues,
 } from "./api";
 import { mergePages } from "./mergePages";
@@ -21,17 +16,19 @@ import { mergePages } from "./mergePages";
 // The answer differs per login (isMine), so the user is part of every key.
 const useViewer = () => useAuth().user?.uid ?? "guest";
 
-export const usePostList = (search: string) => {
+export const usePostList = (search: string, feed: Feed, enabled: boolean) => {
   const viewer = useViewer();
   return useInfiniteQuery({
-    queryKey: ["posts", "list", viewer, search],
-    queryFn: ({ pageParam }) => fetchPostPage(pageParam, search),
+    queryKey: ["posts", "list", viewer, feed, search],
+    queryFn: ({ pageParam }) => fetchPostPage(pageParam, search, feed),
+    enabled,
     initialPageParam: 1,
     getNextPageParam: (lastPage, pages) =>
       lastPage.posts.length === PAGE_SIZE && mergePages(pages).length < lastPage.total
         ? pages.length + 1
         : undefined,
-    placeholderData: keepPreviousData,
+    // Keep the old list while searching, but never show one tab's posts under the other.
+    placeholderData: (previous, query) => (query?.queryKey[3] === feed ? previous : undefined),
   });
 };
 

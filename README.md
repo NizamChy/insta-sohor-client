@@ -9,6 +9,7 @@ A social web app where people share posts with a photo, comment on each other's 
 - Sign up with email and password (with email verification) or with Google
 - A feed of text and photo posts: create, edit and delete your own
 - Like and comment on posts
+- Follow people and see their posts in a Following tab
 - Save posts to a wishlist
 - Search posts, load more as you go
 - Profiles: a username, bio and photo, with a public page at `/u/username`

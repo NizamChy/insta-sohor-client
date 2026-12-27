@@ -3,6 +3,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LoadError, Spinner } from "@/components/ui/states";
+import { FollowButton } from "./FollowButton";
 import { useProfile } from "./queries";
 import { UserPosts } from "./UserPosts";
 
@@ -18,7 +19,12 @@ export default function UserPage() {
         <Avatar src={profile.photo} name={profile.name} className="h-24 w-24" />
         <h1 className="break-words text-2xl font-bold">{profile.name}</h1>
         <p className="text-muted-foreground">@{profile.username}</p>
+        <p className="text-sm">
+          <strong>{profile.followerCount}</strong> {profile.followerCount === 1 ? "follower" : "followers"} ·{" "}
+          <strong>{profile.followingCount}</strong> following
+        </p>
         {profile.bio && <p className="whitespace-pre-line break-words">{profile.bio}</p>}
+        {!profile.isMe && <FollowButton username={username} following={profile.isFollowing} />}
         {profile.isMe && (
           <Button asChild size="sm" variant="outline" className="mt-2">
             <Link to="/profile">Edit profile</Link>

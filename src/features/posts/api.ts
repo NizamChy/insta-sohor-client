@@ -4,10 +4,14 @@ import type { Post, PostPage } from "./types";
 
 export const PAGE_SIZE = 9;
 
+export type Feed = "all" | "following";
+
 export type PostValues = Pick<Post, "text" | "image">;
 
-export const fetchPostPage = (page: number, search: string) =>
-  api<PostPage>(`/allposts?${new URLSearchParams({ page: String(page), limit: String(PAGE_SIZE), search })}`);
+export const fetchPostPage = (page: number, search: string, feed: Feed) =>
+  api<PostPage>(
+    `/allposts?${new URLSearchParams({ page: String(page), limit: String(PAGE_SIZE), search, feed })}`,
+  );
 
 export const fetchPost = (id: string) => api<Post>(`/allposts/${encodeURIComponent(id)}`);
 export const createPost = (body: PostValues) =>
