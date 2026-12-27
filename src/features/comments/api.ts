@@ -4,6 +4,7 @@ export interface Comment {
   _id: string;
   name: string;
   photo: string;
+  authorUsername?: string;
   comment: string;
   timestamp: string;
   isMine: boolean;

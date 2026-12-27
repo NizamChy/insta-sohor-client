@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/features/auth/useAuth";
+import { useMe } from "@/features/profile/queries";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -28,6 +29,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 export const Navbar = () => {
   const { user, loading, logOut } = useAuth();
+  const { data: me } = useMe();
 
   return (
     <header className="sticky top-0 z-20 border-b bg-card">
@@ -78,12 +80,12 @@ export const Navbar = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full" aria-label="Account menu">
-                  <Avatar src={user.photoURL} />
+                  <Avatar src={me?.photo || user.photoURL} />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64">
                 <div className="px-3 py-1">
-                  <p className="truncate font-semibold">{user.displayName}</p>
+                  <p className="truncate font-semibold">{me?.name || user.displayName}</p>
                   <p className="truncate text-sm text-muted-foreground">{user.email}</p>
                 </div>
                 <DropdownMenuSeparator />

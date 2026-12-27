@@ -1,0 +1,31 @@
+import { Link, useParams } from "react-router-dom";
+import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { LoadError, Spinner } from "@/components/ui/states";
+import { useProfile } from "./queries";
+import { UserPosts } from "./UserPosts";
+
+export default function UserPage() {
+  const { username = "" } = useParams();
+  const { data: profile, isError, error, refetch } = useProfile(username);
+
+  if (!profile) return isError ? <LoadError title={error.message} onRetry={() => refetch()} /> : <Spinner />;
+
+  return (
+    <div className="space-y-8">
+      <Card className="mx-auto flex max-w-md flex-col items-center gap-2 p-6 text-center">
+        <Avatar src={profile.photo} name={profile.name} className="h-24 w-24" />
+        <h1 className="break-words text-2xl font-bold">{profile.name}</h1>
+        <p className="text-muted-foreground">@{profile.username}</p>
+        {profile.bio && <p className="whitespace-pre-line break-words">{profile.bio}</p>}
+        {profile.isMe && (
+          <Button asChild size="sm" variant="outline" className="mt-2">
+            <Link to="/profile">Edit profile</Link>
+          </Button>
+        )}
+      </Card>
+      <UserPosts key={username} username={username} />
+    </div>
+  );
+}
