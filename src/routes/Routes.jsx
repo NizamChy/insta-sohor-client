@@ -22,6 +22,8 @@ const router = createBrowserRouter([
     path: "/",
     element: <MainLayout></MainLayout>,
     errorElement: <ErrorPage></ErrorPage>,
+    // Shown while the first page's data is still loading.
+    hydrateFallbackElement: <span className="loading loading-md loading-spinner text-info block mx-auto mt-20"></span>,
     children: [
       {
         errorElement: <ErrorPage></ErrorPage>,

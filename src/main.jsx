@@ -13,7 +13,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(
      <AuthProvider>
      <RouterProvider
        router={router}
-       fallbackElement={<span className="loading loading-md loading-spinner text-info block mx-auto mt-20"></span>}
      />
      </AuthProvider>
   </React.StrictMode>,
