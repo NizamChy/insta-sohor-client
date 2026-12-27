@@ -1,7 +1,15 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/useAuth";
 import { mergePages } from "@/features/posts/mergePages";
-import { fetchMe, fetchProfile, fetchUserPosts, updateMe, uploadAvatar, type Profile } from "./api";
+import {
+  fetchMe,
+  fetchProfile,
+  fetchUserPosts,
+  setFollow,
+  updateMe,
+  uploadAvatar,
+  type Profile,
+} from "./api";
 
 export const useMe = () => {
   const { user } = useAuth();
@@ -24,6 +32,18 @@ export const useUserPosts = (username: string) => {
     initialPageParam: 1,
     getNextPageParam: (lastPage, pages) =>
       lastPage.posts.length && mergePages(pages).length < lastPage.total ? pages.length + 1 : undefined,
+  });
+};
+
+// Returning the refresh keeps the button pending until the new state is on screen.
+export const useFollow = (username: string) => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (follow: boolean) => setFollow(username, follow),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ["posts", "list"] });
+      return client.invalidateQueries({ queryKey: ["profile"] });
+    },
   });
 };
 

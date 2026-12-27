@@ -11,7 +11,12 @@ export interface Profile {
   createdAt: string;
 }
 
-export type PublicProfile = Profile & { isMe: boolean };
+export type PublicProfile = Profile & {
+  isMe: boolean;
+  isFollowing: boolean;
+  followerCount: number;
+  followingCount: number;
+};
 
 const userPath = (username: string) => `/users/${encodeURIComponent(username)}`;
 
@@ -21,6 +26,9 @@ export const updateMe = (body: Partial<ProfileValues> & { photo?: string }) =>
 export const fetchProfile = (username: string) => api<PublicProfile>(userPath(username));
 export const fetchUserPosts = (username: string, page: number) =>
   api<PostPage>(`${userPath(username)}/posts?page=${page}`);
+
+export const setFollow = (username: string, follow: boolean) =>
+  api(`${userPath(username)}/follow`, { method: follow ? "PUT" : "DELETE" });
 
 // Works before the email is verified, so it can run during sign-up.
 export const saveBasics = (body: { name?: string; photo?: string }) =>
