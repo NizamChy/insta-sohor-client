@@ -1,0 +1,10 @@
+const MESSAGES = {
+  "auth/email-already-in-use": "An account with this email already exists. Try logging in.",
+  "auth/invalid-credential": "Wrong email or password.",
+  "auth/invalid-email": "That email address is not valid.",
+  "auth/weak-password": "Please choose a stronger password.",
+  "auth/too-many-requests": "Too many attempts. Please wait a little and try again.",
+  "auth/network-request-failed": "Network problem. Check your connection and try again.",
+};
+
+export const authMessage = (error) => MESSAGES[error?.code] || "Something went wrong. Please try again.";

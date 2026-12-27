@@ -1,281 +1,86 @@
-import { NavLink } from "react-router-dom";
-import Logo from "./Logo";
 import { useContext } from "react";
+import { Link, NavLink } from "react-router-dom";
+import Logo from "./Logo";
 import { AuthContext } from "../../providers/AuthProvider";
+import Avatar from "../ui/Avatar";
+import { MenuIcon } from "../ui/Icons";
+
+const LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/addblog", label: "New Post" },
+  { to: "/allblogs", label: "All Posts" },
+  { to: "/featured", label: "Featured" },
+  { to: "/wishlist", label: "Wishlist" },
+];
+
+const linkClass = ({ isActive }) =>
+  `block rounded-lg px-3 py-2 font-medium ${
+    isActive ? "bg-gradient-to-r from-rose-700 to-pink-600 text-white" : "hover:bg-gray-100"
+  }`;
+
+// The dropdowns stay open while something inside has focus.
+const close = () => document.activeElement?.blur();
 
 const Navbar = () => {
-  const { user, logOut } = useContext(AuthContext);
+  const { user, loading, logOut } = useContext(AuthContext);
 
   const handleSignOut = () => {
-    logOut().then().catch();
+    close();
+    logOut().catch(console.error);
   };
 
   return (
-    <div>
-      {/* <nav className="grid gap-2 md:flex justify-between py-7 mx-14 md:mx-5"> */}
-
-      <div className="navbar bg-base-100 grid grid-cols-1 md:flex">
-        <div className="flex-1">
-          {/* <NavLink to="/"> */}
-          <Logo></Logo>
-          {/* </NavLink> */}
-        </div>
-
-        {/* my navlinks */}
-        <div className="flex-1 text-center">
-          <ul className="lg:flex gap-5 lg:text-lg font-semibold grid grid-cols-3 mx-auto">
-            <li className="">
-              <NavLink
-                to="/"
-                className={({ isActive, isPending }) =>
-                  isPending
-                    ? "pending"
-                    : isActive
-                    ? "text-white px-2 py-1 rounded-lg  bg-gradient-to-r from-rose-700 to-pink-600"
-                    : "border border-gray-200 rounded btn-ghost"
-                }
-              >
-                Home
-              </NavLink>
-            </li>
-
-            <li>
-              <NavLink
-                to="/addblog"
-                className={({ isActive, isPending }) =>
-                  isPending
-                    ? "pending"
-                    : isActive
-                    ? "text-white px-2 py-1 rounded-lg  bg-gradient-to-r from-rose-700 to-pink-600"
-                    : "border border-gray-200 rounded btn-ghost"
-                }
-              >
-                Add Blog
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/allblogs"
-                className={({ isActive, isPending }) =>
-                  isPending
-                    ? "pending"
-                    : isActive
-                    ? "text-white px-2 py-1 rounded-lg  bg-gradient-to-r from-rose-700 to-pink-600"
-                    : "border border-gray-200 rounded btn-ghost"
-                }
-              >
-                {/* <span className="flex items-center"> */}
-                All Blogs
-                {/* <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5 ml-2"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
-                    />
-                  </svg> */}
-                {/* </span> */}
-              </NavLink>
-            </li>
-
-            <li>
-              <NavLink
-                to="/featured"
-                className={({ isActive, isPending }) =>
-                  isPending
-                    ? "pending"
-                    : isActive
-                    ? "text-white px-2 py-1 rounded-lg  bg-gradient-to-r from-rose-700 to-pink-600"
-                    : "border border-gray-200 rounded btn-ghost"
-                }
-              >
-                Featured
-              </NavLink>
-            </li>
-
-            <li>
-              <NavLink
-                to="/wishlist"
-                className={({ isActive, isPending }) =>
-                  isPending
-                    ? "pending"
-                    : isActive
-                    ? "text-white px-2 py-1 rounded-lg  bg-gradient-to-r from-rose-700 to-pink-600"
-                    : "border border-gray-200 rounded btn-ghost"
-                }
-              >
-                Wishlist
-              </NavLink>
-            </li>
-
-            {/* login  */}
-            {!user && <li className="hidden lg:flex">
-              <NavLink
-                to="/register"
-                className={({ isActive, isPending }) =>
-                  isPending
-                    ? "pending"
-                    : isActive
-                    ? "text-white px-2 py-1 rounded-lg  bg-gradient-to-r from-rose-700 to-pink-600"
-                    : "border border-gray-200 rounded btn-ghost"
-                }
-              >
-                Register
-              </NavLink>
-            </li>}
-            {user ? (
-              <li
-                onClick={handleSignOut}
-                className="cursor-pointer btn-ghost border border-gray-200 rounded"
-              >
-                Log out
+    <header className="sticky top-0 z-20 border-b bg-white">
+      <nav className="mx-auto flex max-w-screen-xl items-center gap-2 px-4 py-2">
+        <div className="dropdown lg:hidden">
+          <div role="button" tabIndex={0} className="btn btn-square btn-ghost btn-sm" aria-label="Open menu">
+            <MenuIcon className="h-6 w-6" />
+          </div>
+          <ul tabIndex={0} className="dropdown-content z-30 mt-3 w-52 space-y-1 rounded-box border bg-white p-2 shadow-lg">
+            {LINKS.map(({ to, label }) => (
+              <li key={to}>
+                <NavLink to={to} end={to === "/"} className={linkClass} onClick={close}>{label}</NavLink>
               </li>
-            ) : (
-              <li>
-                <NavLink
-                  to="/login"
-                  className={({ isActive, isPending }) =>
-                    isPending
-                      ? "pending"
-                      : isActive
-                      ? "text-white px-2 py-1 rounded-lg  bg-gradient-to-r from-rose-700 to-pink-600"
-                      : "border border-gray-200 rounded btn-ghost"
-                  }
-                >
-                  Log in
-                </NavLink>
-              </li>
-            )}
+            ))}
           </ul>
         </div>
 
-        {/* my navlinks */}
+        <Logo />
 
-        <div className="flex-none grid justify-end absolute top-10 right-7 sm:static sm:justify-start sm:right-auto">
-          <div className="dropdown dropdown-end sm:dropdown-start">
-            <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
-              <div className="w-10 rounded-full">
-                {/* <img src="https://i.ibb.co/rF8XjJW/image.png" />  */}
-                {user && user?.photoURL ? (
-                  <img src={user?.photoURL} alt="User Avatar" />
-                ) : (
-                  <img src="/images/profile3.png" alt="Default Avatar" />
-                )}
+        <ul className="mx-auto hidden gap-1 lg:flex">
+          {LINKS.map(({ to, label }) => (
+            <li key={to}>
+              <NavLink to={to} end={to === "/"} className={linkClass}>{label}</NavLink>
+            </li>
+          ))}
+        </ul>
+
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          {!user && !loading && (
+            <>
+              <Link to="/login" className="btn btn-brand btn-sm">Log in</Link>
+              <Link to="/register" className="btn btn-outline btn-sm hidden sm:inline-flex">Register</Link>
+            </>
+          )}
+          {user && (
+            <div className="dropdown dropdown-end">
+              <div role="button" tabIndex={0} className="btn btn-circle btn-ghost" aria-label="Account menu">
+                <Avatar src={user.photoURL} className="h-10 w-10" />
               </div>
-            </label>
-            <ul
-              tabIndex={0}
-              className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
-            >
-              <li>
-                <a className="justify-between">
-                  {user && (
-                    <span style={{ fontSize: "15px", fontWeight: "500" }}>
-                      {user?.displayName}
-                    </span>
-                  )}
-                </a>
-              </li>
-              <li>
-                {user && (
-                  <span
-                    style={{
-                      fontSize: "14px",
-                      fontWeight: "400",
-                      color: "blue",
-                    }}
-                  >
-                    {user?.email}
-                  </span>
-                )}
-              </li>
-              {/* profile  */}
-              <li>
-                {
-                  user && (
-                    <NavLink
-                    to="/profile"
-                    className={({ isActive, isPending }) =>
-                      isPending
-                        ? "pending"
-                        : isActive
-                        ? "text-white px-2 py-1 rounded-lg bg-gradient-to-r from-rose-700 to-pink-600"
-                        : ""
-                    }
-                    style={{ fontSize: "15px", fontWeight: "500" }}
-                  >
-                    Profile
-                  </NavLink>
-                  )
-                }
-              </li>
-              {/* profile  */}
-              <li>
-                {user ? (
-                  <p
-                    onClick={handleSignOut}
-                    className="cursor-pointer"
-                    style={{ fontSize: "15px", fontWeight: "500" }}
-                  >
-                    Log out
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth="1.5"
-                      stroke="currentColor"
-                      className="w-6 h-6 text-rose-700"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"
-                      />
-                    </svg>
-                  </p>
-                ) : (
-                  <NavLink
-                    to="/login"
-                    className={({ isActive, isPending }) =>
-                      isPending
-                        ? "pending"
-                        : isActive
-                        ? "text-white px-2 py-1 rounded-lg bg-gradient-to-r from-rose-700 to-pink-600"
-                        : ""
-                    }
-                    style={{ fontSize: "15px", fontWeight: "500" }}
-                  >
-                    Log in
-                  </NavLink>
-                )}
-              </li>
-              {!user && <li>
-                <NavLink
-                  to="/register"
-                  className={({ isActive, isPending }) =>
-                    isPending
-                      ? "pending"
-                      : isActive
-                      ? "text-white px-2 py-1 rounded-lg bg-gradient-to-r from-rose-700 to-pink-600"
-                      : ""
-                  }
-                  style={{ fontSize: "15px", fontWeight: "500" }}
-                >
-                  Register
-                </NavLink>
-              </li>}
-            </ul>
-          </div>
+              <div tabIndex={0} className="dropdown-content z-30 mt-3 w-64 rounded-box border bg-white p-3 shadow-lg">
+                <p className="truncate font-semibold">{user.displayName}</p>
+                <p className="truncate text-sm text-gray-500">{user.email}</p>
+                <hr className="my-2" />
+                <NavLink to="/profile" className={linkClass} onClick={close}>Profile</NavLink>
+                <button type="button" onClick={handleSignOut} className="block w-full rounded-lg px-3 py-2 text-left font-medium text-rose-700 hover:bg-gray-100">
+                  Log out
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      </div>
-      {/* </nav> */}
-    </div>
+      </nav>
+    </header>
   );
 };
 

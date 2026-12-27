@@ -1,11 +1,9 @@
+import { Link } from "react-router-dom";
 
-
-const Logo = () => {
-  return (
-    <div>
-      <img className="w-[72%] lg:w-[40%] ml-4 md:ml-2 lg:ml-0 my-7 md:my-2" src="/images/Logo.png" alt="" />
-    </div>
-  );
-};
+const Logo = () => (
+  <Link to="/" className="shrink-0">
+    <img className="h-10 w-auto md:h-12" src="/images/Logo.png" alt="Insta Sohor home" />
+  </Link>
+);
 
 export default Logo;

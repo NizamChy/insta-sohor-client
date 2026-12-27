@@ -1,51 +1,34 @@
-// Featured.jsx file 
-import "ka-table/style.css";
-import { Table } from "ka-table";
-import { DataType, EditingMode, SortingMode } from "ka-table/enums";
-import { useLoaderData } from "react-router-dom";
+import { Link, useLoaderData } from "react-router-dom";
+import Avatar from "../../components/ui/Avatar";
+import { EmptyState } from "../../components/ui/States";
 
 const Featured = () => {
   const posts = useLoaderData();
 
-  // Sort the posts based on the length of descriptionDetail in descending order
-  const sortedPosts = [...posts]
+  // The ten longest write-ups.
+  const featured = [...posts]
     .sort((a, b) => (b.descriptionDetail?.length ?? 0) - (a.descriptionDetail?.length ?? 0))
     .slice(0, 10);
 
-  const tableData = sortedPosts.map((post, index) => ({
-    serialNumber: index + 1,
-    title: post.title,
-    name: post.name,
-    userPhotoURL: post.userPhotoURL,
-  }));
-
-  const columns = [
-    { key: "serialNumber", title: "Serial Number", dataType: DataType.Number },
-    { key: "title", title: "Title", dataType: DataType.String },
-    { key: "name", title: "Name", dataType: DataType.String },
-    // {
-    //   key: "userPhoto",
-    //   title: "User Photo",
-    //   dataType: DataType.String,
-    //   cellRender: (props) => (
-    //     <img
-    //       src={props.rowData.userPhotoURL}
-    //       alt="User Photo"
-    //       style={{ width: "50px", height: "50px" }}
-    //     />
-    //   ),
-    // }
-    
-  ];
-
   return (
-    <Table
-      columns={columns}
-      data={tableData}
-      editingMode={EditingMode.None}
-      rowKeyField={"serialNumber"}
-      sortingMode={SortingMode.None}
-    />
+    <div className="mx-auto max-w-3xl">
+      <h1 className="page-title">Featured Posts</h1>
+      {featured.length === 0 && <EmptyState title="No posts yet" />}
+      <ol className="space-y-3">
+        {featured.map((post, index) => (
+          <li key={post._id}>
+            <Link to={`/allposts/${post._id}`} className="card-surface flex items-center gap-3 p-3 hover:shadow-md sm:gap-4 sm:p-4">
+              <span className="w-6 shrink-0 text-center font-bold text-gray-400">{index + 1}</span>
+              <Avatar src={post.userPhotoURL} name={post.name} />
+              <span className="min-w-0">
+                <span className="line-clamp-2 break-words font-semibold">{post.title}</span>
+                <span className="block truncate text-sm text-gray-500">{post.name}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 };
 

@@ -2,6 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  body {
+    @apply bg-slate-50;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply rounded-xl border border-gray-200 bg-white shadow-sm;
+  }
+  .page-title {
+    @apply mb-5 text-center text-2xl font-bold;
+  }
+  .section-title {
+    @apply mb-6 mt-10 text-center text-2xl font-bold lg:text-3xl;
+  }
+}
+
+.btn {
+  text-transform: none;
+}
+.btn.btn-brand,
+.btn.btn-brand:disabled {
+  border: 0;
+  color: #fff;
+  background-image: linear-gradient(to right, #be123c, #db2777);
+}
+.btn.btn-brand:hover {
+  filter: brightness(1.08);
+}
+.btn.btn-brand:disabled {
+  opacity: 0.6;
+}
+
 /* Tailwind preflight makes [type="button"] transparent, which hid the SweetAlert buttons. */
 .swal2-popup .swal2-styled.swal2-confirm {
   background-color: #7066e0;
