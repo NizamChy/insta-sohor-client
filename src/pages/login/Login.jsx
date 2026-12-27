@@ -5,9 +5,10 @@ import { useContext } from "react";
 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { GoogleAuthProvider, getAuth, sendPasswordResetEmail, signInWithPopup } from "firebase/auth";
+import { getAuth, sendPasswordResetEmail } from "firebase/auth";
 import { AuthContext } from "../../providers/AuthProvider";
 import app from "../../firebase/firebase.config";
+import { signInWithGoogle } from "../../firebase/googleSignIn";
 
 const Login = () => {
   const { signIn } = useContext(AuthContext);
@@ -15,13 +16,12 @@ const Login = () => {
   const navigate = useNavigate();
 
   const auth = getAuth(app);
-  const provider = new GoogleAuthProvider();
   const handleGoogle = () =>{
     
 
-    signInWithPopup(auth, provider)
-    .then(() => {
-      navigate(location?.state ? location.state : "/");
+    signInWithGoogle(location?.state || "/")
+    .then((to) => {
+      if (to) navigate(to);
     })
     .catch(error => {
       console.error(error)
