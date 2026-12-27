@@ -106,10 +106,6 @@ firebase deploy --only hosting
 
 ## Roadmap
 
-Photo and text posts, likes, follows and a personal feed.
-
-## Roadmap
-
 Live today: profiles, photo and text posts, likes, comments, follow and a Following feed.
 
 Planned next, in this order:
