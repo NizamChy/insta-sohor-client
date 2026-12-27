@@ -11,7 +11,7 @@ InstaSohor is a fully-featured blog website built using React, Firebase, React R
   - InstaSohor's home page features a clean and user-friendly interface, including a simple navbar, a striking hero section, recent blog posts, a newsletter subscription section, and a footer. The navigation bar provides easy access to key sections of the website.
 
 - **User Authentication:**
-  - Users can create an account or log in using email and password authentication. Additionally, they have the option to log in via popular social media platforms such as Facebook, GitHub, Google, and more.
+  - Users can create an account or log in using email and password authentication. Additionally, they have the option to log in via Google.
 
 - **Blog Management:**
   - Bloggers can add, update, and manage their blog posts with ease. The platform allows users to upload a blog title, image URL, category, short description, and a detailed long description.
@@ -23,7 +23,7 @@ InstaSohor is a fully-featured blog website built using React, Firebase, React R
   - The "All Blogs" page allows users to filter blogs by category and search for specific blogs by title. It enhances the discoverability of content on the platform.
 
 - **Featured Blogs:**
-  - The "Featured Blogs" page showcases the top 10 posts based on the word count of the long description. Users can easily find and explore the most engaging content on the platform.
+  - The "Featured Blogs" page showcases the top 10 posts based on the length of the long description. Users can easily find and explore the most engaging content on the platform.
 
 - **Responsive Design:**
   - The website is fully responsive, ensuring a consistent and optimal user experience on desktop, tablet, and mobile devices.

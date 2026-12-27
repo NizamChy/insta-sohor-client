@@ -63,7 +63,7 @@ const Postcard = ({ post }) => {
         {/* Check if image is not empty or null before rendering */}
         {image && (
           <div className="relative m-0 overflow-hidden text-gray-800 bg-transparent rounded-none shadow-none bg-clip-border">
-            <img
+            <img loading="lazy"
               className="rounded-t-xl"
               src={image}
               alt="image"
@@ -146,7 +146,7 @@ const Postcard = ({ post }) => {
         <div className="flex items-center justify-between p-3 -mt-4 pt-0">
           <div className="grid grid-cols-1 ">
             <div className="flex items-center ">
-              {/* <img
+              {/* <img loading="lazy"
               alt="user photo url"
               src={userPhotoURL}
               className="relative inline-block object-cover object-center border-2 border-white rounded-full h-9 w-9 "
@@ -155,14 +155,14 @@ const Postcard = ({ post }) => {
 
               {/* if no photo  */}
               {userPhotoURL ? (
-                <img
+                <img loading="lazy"
                   alt="user photo url"
                   src={userPhotoURL}
                   className="relative inline-block object-cover object-center border-2 border-white rounded-full h-9 w-9"
                   data-tooltip-target="author-2"
                 />
               ) : (
-                <img
+                <img loading="lazy"
                   src="/images/profile3.png"
                   alt="Default Avatar"
                   className="relative inline-block object-cover object-center border-2 border-white rounded-full h-9 w-9"

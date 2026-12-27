@@ -23,7 +23,7 @@ const PostDetail = () => {
     descriptionSummary,
     descriptionDetail,
     userPhotoURL,
-    userEmail,
+    isMine,
     timestamp,
   } = post;
 
@@ -42,7 +42,7 @@ const PostDetail = () => {
 
   // ... (Previous code)
 
-  const canUpdatePost = user && user.email === userEmail;
+  const canUpdatePost = user && isMine;
 
   const date = new Date(timestamp);
   const formattedDate = date.toLocaleString("en-US", {
@@ -83,7 +83,7 @@ const PostDetail = () => {
   const handleAddComment = async (event) => {
     event.preventDefault();
 
-    if (user.email === userEmail) {
+    if (isMine) {
       toast.error("Author can't comment on their own blog.");
       return;
     }

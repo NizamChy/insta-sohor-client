@@ -57,6 +57,8 @@ const Register = () => {
           displayName: name,
           photoURL: userPhoto,
         })
+          // Refresh the token so the server sees the new name and photo.
+          .then(() => result.user.getIdToken(true))
           .then(() => {
             toast.success("Sign-up successful");
             navigate(location?.state ? location.state : "/");

@@ -13,7 +13,7 @@ const CommentCards = ({ comment, onDeleted }) => {
   const {
     _id,
     name,
-    commenterEmail,
+    isMine,
     photo,
     comment: addedComment,
     timestamp,
@@ -32,7 +32,7 @@ const CommentCards = ({ comment, onDeleted }) => {
     year: "numeric",
   });
 
-  const canDeletePost = user && user.email === commenterEmail;
+  const canDeletePost = user && isMine;
 
   const handleDeleteComment = (_id) => {
     Swal.fire({
