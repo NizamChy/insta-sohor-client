@@ -1,12 +1,44 @@
-import { MessageCircle, Pencil } from "lucide-react";
+import { MessageCircle, Pencil, Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { toast } from "sonner";
 import { AuthorName } from "@/components/ui/author-name";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { formatDate } from "@/lib/formatDate";
+import { useDeletePost } from "./queries";
 import type { Post } from "./types";
+
+const DeleteButton = ({ postId }: { postId: string }) => {
+  const remove = useDeletePost(postId);
+
+  const deletePost = () =>
+    remove.mutate(undefined, {
+      onSuccess: () => toast.success("Post deleted."),
+      onError: (error) => toast.error(error.message),
+    });
+
+  return (
+    <ConfirmDialog
+      title="Delete this post?"
+      confirmLabel="Yes, delete it"
+      onConfirm={deletePost}
+      trigger={
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Delete post"
+          title="Delete post"
+          disabled={remove.isPending}
+        >
+          <Trash2 className="h-4 w-4 text-destructive" aria-hidden="true" />
+        </Button>
+      }
+    />
+  );
+};
 
 // One card for the feed, profiles, the wishlist and the post's own page.
 export const PostCard = ({
@@ -35,11 +67,14 @@ export const PostCard = ({
             </Link>
           </div>
           {post.isMine && !full && (
-            <Button asChild variant="ghost" size="icon">
-              <Link to={`/updateblog/${postId}`} aria-label="Edit post" title="Edit post">
-                <Pencil className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
+            <div className="flex">
+              <Button asChild variant="ghost" size="icon">
+                <Link to={`/updateblog/${postId}`} aria-label="Edit post" title="Edit post">
+                  <Pencil className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <DeleteButton postId={postId} />
+            </div>
           )}
         </div>
 
