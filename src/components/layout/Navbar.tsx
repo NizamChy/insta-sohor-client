@@ -15,9 +15,6 @@ import { cn } from "@/lib/utils";
 
 const LINKS = [
   { to: "/", label: "Home" },
-  { to: "/addblog", label: "New Post" },
-  { to: "/allblogs", label: "All Posts" },
-  { to: "/featured", label: "Featured" },
   { to: "/wishlist", label: "Wishlist" },
 ];
 

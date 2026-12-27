@@ -9,31 +9,22 @@ import { useAuth } from "@/features/auth/useAuth";
 import {
   createPost,
   deletePost,
-  fetchAllPosts,
   fetchPost,
   fetchPostPage,
   PAGE_SIZE,
   updatePost,
+  type PostValues,
 } from "./api";
-import type { PostValues } from "./schema";
 import { mergePages } from "./mergePages";
 
 // The answer differs per login (isMine), so the user is part of every key.
 const useViewer = () => useAuth().user?.uid ?? "guest";
 
-export const useRecentPosts = () => {
-  const viewer = useViewer();
-  return useQuery({
-    queryKey: ["posts", "recent", viewer],
-    queryFn: () => fetchPostPage({ limit: 6 }),
-  });
-};
-
-export const usePostList = (category: string, search: string) => {
+export const usePostList = (search: string) => {
   const viewer = useViewer();
   return useInfiniteQuery({
-    queryKey: ["posts", "list", viewer, category, search],
-    queryFn: ({ pageParam }) => fetchPostPage({ page: pageParam, category, search }),
+    queryKey: ["posts", "list", viewer, search],
+    queryFn: ({ pageParam }) => fetchPostPage(pageParam, search),
     initialPageParam: 1,
     getNextPageParam: (lastPage, pages) =>
       lastPage.posts.length === PAGE_SIZE && mergePages(pages).length < lastPage.total
@@ -41,11 +32,6 @@ export const usePostList = (category: string, search: string) => {
         : undefined,
     placeholderData: keepPreviousData,
   });
-};
-
-export const useAllPosts = () => {
-  const viewer = useViewer();
-  return useQuery({ queryKey: ["posts", "all", viewer], queryFn: fetchAllPosts });
 };
 
 export const usePost = (id: string) => {

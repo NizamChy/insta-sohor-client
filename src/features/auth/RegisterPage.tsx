@@ -1,10 +1,14 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { sendEmailVerification, updateProfile, type User } from "firebase/auth";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
+import { saveBasics, uploadAvatar } from "@/features/profile/api";
+import { compressImage } from "@/lib/compressImage";
+import { queryClient } from "@/lib/queryClient";
 import { authMessage } from "./authErrors";
 import { AuthLayout } from "./AuthLayout";
 import { GoogleButton } from "./GoogleButton";
@@ -15,13 +19,14 @@ export default function RegisterPage() {
   const { createUser, refreshUser } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+  const [photo, setPhoto] = useState<File | null>(null);
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<RegisterValues>({ resolver: zodResolver(registerSchema), defaultValues: { userPhoto: "" } });
+  } = useForm<RegisterValues>({ resolver: zodResolver(registerSchema) });
 
-  const submit = handleSubmit(async ({ name, userPhoto, email, password }) => {
+  const submit = handleSubmit(async ({ name, email, password }) => {
     let user: User;
     try {
       ({ user } = await createUser(email, password));
@@ -32,15 +37,26 @@ export default function RegisterPage() {
     }
 
     try {
-      await updateProfile(user, { displayName: name, photoURL: userPhoto || null });
-      // A new token, so the server sees the name and photo.
+      await updateProfile(user, { displayName: name });
+      // A new token, so the server sees the name.
       await user.getIdToken(true);
       await sendEmailVerification(user).catch((error) => console.error(error));
+      await saveBasics({ name });
       toast.success("Account created. Check your email to verify it.");
     } catch (error) {
       console.error(error);
       toast.error("Account created, but your name could not be saved.");
     }
+    if (photo) {
+      try {
+        const { photo: photoURL } = await uploadAvatar(await compressImage(photo));
+        await updateProfile(user, { photoURL });
+      } catch (error) {
+        console.error(error);
+        toast.error("Your photo could not be uploaded. You can add it from your profile.");
+      }
+    }
+    queryClient.invalidateQueries({ queryKey: ["private", "me"] });
     refreshUser();
     navigate(location.state || "/");
   });
@@ -59,8 +75,16 @@ export default function RegisterPage() {
             />
           )}
         </Field>
-        <Field label="Photo link (optional)" error={errors.userPhoto?.message}>
-          {(field) => <Input {...field} {...register("userPhoto")} type="url" placeholder="https://..." />}
+        <Field label="Profile photo (optional)">
+          {(field) => (
+            <Input
+              {...field}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(event) => setPhoto(event.target.files?.[0] ?? null)}
+              className="py-2 text-sm"
+            />
+          )}
         </Field>
         <Field label="Email" error={errors.email?.message}>
           {(field) => (

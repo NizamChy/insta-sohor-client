@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { uploadImage } from "@/lib/uploadImage";
 import type { PostPage } from "@/features/posts/types";
 import type { ProfileValues } from "./schema";
 
@@ -12,11 +13,6 @@ export interface Profile {
 
 export type PublicProfile = Profile & { isMe: boolean };
 
-interface UploadTicket {
-  uploadUrl: string;
-  fields: Record<string, string>;
-}
-
 const userPath = (username: string) => `/users/${encodeURIComponent(username)}`;
 
 export const fetchMe = () => api<Profile>("/me");
@@ -26,14 +22,9 @@ export const fetchProfile = (username: string) => api<PublicProfile>(userPath(us
 export const fetchUserPosts = (username: string, page: number) =>
   api<PostPage>(`${userPath(username)}/posts?page=${page}`);
 
-// The file goes straight to Cloudinary; our server only signs the request.
-export async function uploadAvatar(image: Blob) {
-  const { uploadUrl, fields } = await api<UploadTicket>("/me/avatar/signature", { method: "POST" });
-  const form = new FormData();
-  Object.entries(fields).forEach(([key, value]) => form.append(key, value));
-  form.append("file", image);
-  const response = await fetch(uploadUrl, { method: "POST", body: form }).catch(() => null);
-  const data = (await response?.json().catch(() => null)) as { secure_url?: string } | null;
-  if (!response?.ok || !data?.secure_url) throw new Error("The photo could not be uploaded");
-  return updateMe({ photo: data.secure_url });
-}
+// Works before the email is verified, so it can run during sign-up.
+export const saveBasics = (body: { name?: string; photo?: string }) =>
+  api<Profile>("/me/basics", { method: "PUT", body });
+
+export const uploadAvatar = async (image: Blob) =>
+  saveBasics({ photo: await uploadImage("/me/avatar/signature", image) });

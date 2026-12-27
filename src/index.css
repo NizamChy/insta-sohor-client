@@ -29,7 +29,4 @@
   .page-title {
     @apply mb-5 text-center text-2xl font-bold;
   }
-  .section-title {
-    @apply mb-6 mt-10 text-center text-2xl font-bold lg:text-3xl;
-  }
 }

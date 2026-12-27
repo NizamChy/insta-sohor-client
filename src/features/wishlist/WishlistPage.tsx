@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { EmptyState, LoadError, Spinner } from "@/components/ui/states";
-import { PostCard, PostGrid } from "@/features/posts/PostCard";
+import { PostCard, PostList } from "@/features/posts/PostCard";
 import { useRemoveFromWishlist, useWishlist } from "./queries";
 
 export default function WishlistPage() {
@@ -26,12 +26,12 @@ export default function WishlistPage() {
       {data?.length === 0 && (
         <EmptyState title="Nothing saved yet">
           <Button asChild size="sm">
-            <Link to="/allblogs">Browse posts</Link>
+            <Link to="/">Browse posts</Link>
           </Button>
         </EmptyState>
       )}
 
-      <PostGrid>
+      <PostList>
         {data?.map((item) => (
           <PostCard
             key={item._id}
@@ -58,7 +58,7 @@ export default function WishlistPage() {
             }
           />
         ))}
-      </PostGrid>
+      </PostList>
     </div>
   );
 }

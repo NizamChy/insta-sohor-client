@@ -22,7 +22,7 @@ export default function ProfilePage() {
       <div className="mx-auto max-w-md">
         <h1 className="page-title">{me.username ? "My Profile" : "Choose your username"}</h1>
         <Card className="space-y-6 p-6 text-center">
-          <AvatarPicker photo={me.photo} name={me.name} disabled={locked} />
+          <AvatarPicker photo={me.photo} name={me.name} />
           <p className="break-all text-sm text-muted-foreground">{user?.email}</p>
           <ProfileForm profile={me} disabled={locked} />
           <div className="flex flex-wrap justify-center gap-3">
