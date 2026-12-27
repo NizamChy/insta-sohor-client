@@ -1,7 +1,8 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
-import { GoogleAuthProvider, getAuth, signInWithPopup } from "firebase/auth";
+import { getAuth } from "firebase/auth";
 import app from "../../firebase/firebase.config";
+import { signInWithGoogle } from "../../firebase/googleSignIn";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 
 const Register = () => {
@@ -9,11 +10,10 @@ const Register = () => {
   const navigate = useNavigate();
 
   const auth = getAuth(app);
-  const provider = new GoogleAuthProvider();
   const handleGoogle = () => {
-    signInWithPopup(auth, provider)
-      .then(() => {
-        navigate(location?.state ? location.state : "/");
+    signInWithGoogle(location?.state || "/")
+      .then((to) => {
+        if (to) navigate(to);
       })
       .catch((error) => {
         console.error(error);

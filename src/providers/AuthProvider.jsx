@@ -5,11 +5,14 @@ import { createContext, useEffect, useState } from "react";
 import {
   createUserWithEmailAndPassword,
   getAuth,
+  getRedirectResult,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
+import { toast } from "react-toastify";
 import app from "../firebase/firebase.config";
+import { RETURN_TO } from "../firebase/googleSignIn";
 
 const auth = getAuth(app);
 
@@ -34,6 +37,20 @@ const AuthProvider = ({children}) => {
     setLoading(true);
     return signOut(auth);
   }
+
+  // Back from the Google redirect: go to the page the visitor was heading for.
+  useEffect(() => {
+    getRedirectResult(auth)
+      .then((result) => {
+        const to = sessionStorage.getItem(RETURN_TO);
+        sessionStorage.removeItem(RETURN_TO);
+        if (result && to) window.location.replace(to);
+      })
+      .catch((error) => {
+        console.error(error);
+        toast.error("Google sign-in failed. Please try again.");
+      });
+  }, []);
 
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
