@@ -1,13 +1,10 @@
-import { useContext } from "react";
 import { useLoaderData } from "react-router-dom";
-import { AuthContext } from "../../providers/AuthProvider";
 import Swal from "sweetalert2";
 import { api } from "../../api";
 
 const UpdateBlog = () => {
   const post = useLoaderData();
-  const { user } = useContext(AuthContext);
-  const { _id, name, title, image, category, descriptionSummary, descriptionDetail, userEmail } = post;
+  const { _id, name, title, image, category, descriptionSummary, descriptionDetail, isMine } = post;
 
   const handleUpdatePost = async (event) => {
     event.preventDefault();
@@ -30,7 +27,7 @@ const UpdateBlog = () => {
     }
   };
 
-  if (user.email !== userEmail) {
+  if (!isMine) {
     return <p className="text-center text-red-500 my-20">Only the author can edit this post.</p>;
   }
 

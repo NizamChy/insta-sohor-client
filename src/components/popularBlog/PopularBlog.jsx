@@ -19,7 +19,7 @@ const PopularBlog = () => {
                   </span>
                   <span className="text-sm">8 Nov, 2023</span>
               </div>
-              <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 "><a href="#">Give us a feedback.</a></h2>
+              <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 "><Link to="/login">Give us a feedback.</Link></h2>
               <p className="text-justify mb-5 font-light text-gray-500 ">We are committed to continually enhancing our app&apos;s features, security, and user experience to ensure that InstaSohor remains a safe and enjoyable space for sharing moments, ideas, and memories. Thank you for joining us on this exciting journey as we shape the future of social networking together.</p>
               <div className="flex justify-between items-center">
                   <div className="flex items-center space-x-4">
@@ -44,7 +44,7 @@ const PopularBlog = () => {
                   </span>
                   <span className="text-sm">8 Nov, 2023</span>
               </div>
-              <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 "><a href="#">Join us now.</a></h2>
+              <h2 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 "><Link to="/register">Join us now.</Link></h2>
               <p className="text-justify mb-5 font-light text-gray-500 ">
               Welcome to InstaSohor, where you can freely express your thoughts and stay updated on what others are sharing. Explore a wide range of categories that cater to your interests and connect with a global community. InstaSohor is your gateway to sharing, discovering, and connecting with the world.
               </p>

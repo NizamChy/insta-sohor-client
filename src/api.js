@@ -8,7 +8,9 @@ export async function api(path, { method = "GET", body } = {}) {
   if (body) headers["content-type"] = "application/json";
 
   // The token is what the server trusts; it ignores any email sent in a body.
-  const user = getAuth(app).currentUser;
+  const auth = getAuth(app);
+  await auth.authStateReady(); // on a fresh page load the login is restored first
+  const user = auth.currentUser;
   if (user) headers.authorization = `Bearer ${await user.getIdToken()}`;
 
   let response;
