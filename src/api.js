@@ -11,6 +11,11 @@ export async function api(path, { method = "GET", body } = {}) {
   const auth = getAuth(app);
   await auth.authStateReady(); // on a fresh page load the login is restored first
   const user = auth.currentUser;
+  // Just after the verification link is clicked, the saved token still says unverified.
+  if (user && !user.emailVerified && method !== "GET") {
+    await user.reload();
+    if (user.emailVerified) await user.getIdToken(true);
+  }
   if (user) headers.authorization = `Bearer ${await user.getIdToken()}`;
 
   let response;

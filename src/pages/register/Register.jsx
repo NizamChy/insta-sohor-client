@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
-import { getAuth } from "firebase/auth";
+import { getAuth, sendEmailVerification } from "firebase/auth";
 import app from "../../firebase/firebase.config";
 import { signInWithGoogle } from "../../firebase/googleSignIn";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
@@ -59,6 +59,7 @@ const Register = () => {
         })
           // Refresh the token so the server sees the new name and photo.
           .then(() => result.user.getIdToken(true))
+          .then(() => sendEmailVerification(result.user).catch((error) => console.error(error)))
           .then(() => {
             toast.success("Sign-up successful");
             navigate(location?.state ? location.state : "/");
