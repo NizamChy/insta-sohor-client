@@ -6,15 +6,7 @@ import { Button } from "@/components/ui/button";
 import { compressImage } from "@/lib/compressImage";
 import { useUploadAvatar } from "./queries";
 
-export const AvatarPicker = ({
-  photo,
-  name,
-  disabled,
-}: {
-  photo: string;
-  name: string;
-  disabled: boolean;
-}) => {
+export const AvatarPicker = ({ photo, name }: { photo: string; name: string }) => {
   const input = useRef<HTMLInputElement>(null);
   const upload = useUploadAvatar();
   const [busy, setBusy] = useState(false);
@@ -39,7 +31,7 @@ export const AvatarPicker = ({
     <div className="flex flex-col items-center gap-3">
       <Avatar src={photo} name={name} className="h-24 w-24" />
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" onChange={choose} hidden />
-      <Button variant="outline" size="sm" disabled={disabled || busy} onClick={() => input.current?.click()}>
+      <Button variant="outline" size="sm" disabled={busy} onClick={() => input.current?.click()}>
         <Camera className="h-4 w-4" aria-hidden="true" />
         {busy ? "Uploading..." : "Change photo"}
       </Button>

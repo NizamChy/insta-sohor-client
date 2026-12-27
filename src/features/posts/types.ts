@@ -1,10 +1,8 @@
 export interface Post {
   _id: string;
-  title: string;
+  text: string;
+  // Empty when the post has no photo.
   image: string;
-  category: string;
-  descriptionSummary: string;
-  descriptionDetail: string;
   name: string;
   userPhotoURL: string;
   authorUsername?: string;

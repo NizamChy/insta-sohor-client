@@ -1,8 +1,8 @@
 import type { ComponentType } from "react";
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import { Spinner } from "@/components/ui/states";
 import { PrivateRoute } from "@/features/auth/PrivateRoute";
-import HomePage from "@/features/home/HomePage";
+import HomePage from "@/features/feed/HomePage";
 import { ErrorPage } from "./ErrorPage";
 import { MainLayout } from "./MainLayout";
 
@@ -39,12 +39,14 @@ export const router = createBrowserRouter([
         errorElement: <ErrorPage />,
         children: [
           { path: "/", element: <HomePage /> },
-          page("/allblogs", () => import("@/features/posts/AllPostsPage")),
-          page("/featured", () => import("@/features/posts/FeaturedPage")),
+          // Addresses from the blog days lead to the feed.
+          ...["/allblogs", "/featured", "/addblog"].map((path) => ({
+            path,
+            element: <Navigate to="/" replace />,
+          })),
           page("/u/:username", () => import("@/features/profile/UserPage")),
           page("/login", () => import("@/features/auth/LoginPage")),
           page("/register", () => import("@/features/auth/RegisterPage")),
-          privatePage("/addblog", () => import("@/features/posts/NewPostPage")),
           privatePage("/allposts/:id", () => import("@/features/posts/PostDetailPage")),
           privatePage("/updateblog/:id", () => import("@/features/posts/EditPostPage")),
           privatePage("/wishlist", () => import("@/features/wishlist/WishlistPage")),

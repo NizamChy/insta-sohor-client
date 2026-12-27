@@ -6,7 +6,6 @@ export const loginSchema = z.object({ email, password: z.string().min(1, "Type y
 
 export const registerSchema = z.object({
   name: z.string().trim().min(1, "Type your name.").max(60, "Use 60 characters or fewer."),
-  userPhoto: z.union([z.literal(""), z.url("Use a full link, starting with https://")]),
   email,
   password: z
     .string()

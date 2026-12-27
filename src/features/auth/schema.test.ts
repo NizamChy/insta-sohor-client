@@ -1,9 +1,9 @@
 import { expect, test } from "vitest";
 import { registerSchema } from "./schema";
 
-const valid = { name: "Rahim", userPhoto: "", email: "rahim@example.com", password: "Secret!" };
+const valid = { name: "Rahim", email: "rahim@example.com", password: "Secret!" };
 
-test("a photo link is optional", () => {
+test("a complete form is accepted", () => {
   expect(registerSchema.safeParse(valid).success).toBe(true);
 });
 

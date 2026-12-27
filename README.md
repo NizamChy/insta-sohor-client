@@ -7,11 +7,10 @@ A social web app where people share posts with a photo, comment on each other's 
 ## Features
 
 - Sign up with email and password (with email verification) or with Google
-- Create, edit and delete your own posts
+- A feed of text and photo posts: create, edit and delete your own
 - Comment on other people's posts
 - Save posts to a wishlist
-- Search by title, filter by category, load more as you go
-- Featured list
+- Search posts, load more as you go
 - Profiles: a username, bio and photo, with a public page at `/u/username`
 - Responsive layout for phone, tablet and desktop, with loading, empty and error states
 
@@ -90,7 +89,7 @@ src/
 │   ├── comments/
 │   ├── wishlist/
 │   ├── profile/
-│   └── home/
+│   └── feed/
 ├── components/
 │   ├── ui/        Reusable building blocks: button, form field, dialog, states
 │   └── layout/    Navbar, footer, not-found page
