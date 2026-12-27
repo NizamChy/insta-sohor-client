@@ -12,7 +12,11 @@ export const useComments = (postId?: string) => {
 
 const useRefreshComments = () => {
   const client = useQueryClient();
-  return () => client.invalidateQueries({ queryKey: ["comments"] });
+  // Post cards show how many comments they have.
+  return () => {
+    client.invalidateQueries({ queryKey: ["posts"] });
+    return client.invalidateQueries({ queryKey: ["comments"] });
+  };
 };
 
 export const useAddComment = (postId: string) =>

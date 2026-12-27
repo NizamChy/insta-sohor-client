@@ -15,4 +15,8 @@ export const createPost = (body: PostValues) =>
 export const updatePost = (id: string, body: PostValues) =>
   api(`/allposts/${encodeURIComponent(id)}`, { method: "PUT", body });
 export const deletePost = (id: string) => api(`/allposts/${encodeURIComponent(id)}`, { method: "DELETE" });
+export const setLike = (id: string, liked: boolean) =>
+  api<{ likeCount: number; likedByMe: boolean }>(`/allposts/${encodeURIComponent(id)}/like`, {
+    method: liked ? "PUT" : "DELETE",
+  });
 export const uploadPostPhoto = (image: Blob) => uploadImage("/allposts/photo/signature", image);

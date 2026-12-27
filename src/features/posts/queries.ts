@@ -12,6 +12,7 @@ import {
   fetchPost,
   fetchPostPage,
   PAGE_SIZE,
+  setLike,
   updatePost,
   type PostValues,
 } from "./api";
@@ -48,6 +49,15 @@ export const useCreatePost = () => useMutation({ mutationFn: createPost, onSucce
 
 export const useUpdatePost = (id: string) =>
   useMutation({ mutationFn: (values: PostValues) => updatePost(id, values), onSuccess: useRefreshPosts() });
+
+// Returning the refresh keeps the button pending until the new count is on screen.
+export const useLikePost = (id: string) => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (liked: boolean) => setLike(id, liked),
+    onSuccess: () => client.invalidateQueries({ queryKey: ["posts"] }),
+  });
+};
 
 export const useDeletePost = (id: string) => {
   const client = useQueryClient();

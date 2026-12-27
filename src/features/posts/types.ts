@@ -9,6 +9,10 @@ export interface Post {
   timestamp: string;
   // Set by the server for the logged-in author.
   isMine: boolean;
+  // Not sent with a saved copy in the wishlist.
+  likeCount?: number;
+  likedByMe?: boolean;
+  commentCount?: number;
 }
 
 export interface PostPage {
