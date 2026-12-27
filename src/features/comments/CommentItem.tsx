@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/formatDate";
 import type { Comment } from "./api";
 import { useDeleteComment } from "./queries";
 
-export const CommentItem = ({ comment, ownPost }: { comment: Comment; ownPost: boolean }) => {
+export const CommentItem = ({ comment, ownPost = false }: { comment: Comment; ownPost?: boolean }) => {
   const { user } = useAuth();
   const remove = useDeleteComment();
 
