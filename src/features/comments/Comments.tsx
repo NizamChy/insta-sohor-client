@@ -6,7 +6,7 @@ import { LoadError, Spinner } from "@/components/ui/states";
 import { CommentItem } from "./CommentItem";
 import { useAddComment, useComments } from "./queries";
 
-export const Comments = ({ postId }: { postId: string }) => {
+export const Comments = ({ postId, ownPost }: { postId: string; ownPost: boolean }) => {
   const { data, isError, refetch } = useComments(postId);
   const add = useAddComment(postId);
   const [text, setText] = useState("");
@@ -53,7 +53,7 @@ export const Comments = ({ postId }: { postId: string }) => {
       <ul className="space-y-3">
         {newestFirst.map((comment) => (
           <li key={comment._id}>
-            <CommentItem comment={comment} />
+            <CommentItem comment={comment} ownPost={ownPost} />
           </li>
         ))}
       </ul>

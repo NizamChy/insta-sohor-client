@@ -45,7 +45,7 @@ const PostDetail = ({ post }: { post: Post }) => {
         </div>
       )}
 
-      <Comments postId={post._id} />
+      <Comments postId={post._id} ownPost={post.isMine} />
     </div>
   );
 };

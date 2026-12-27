@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/formatDate";
 import type { Comment } from "./api";
 import { useDeleteComment } from "./queries";
 
-export const CommentItem = ({ comment }: { comment: Comment }) => {
+export const CommentItem = ({ comment, ownPost }: { comment: Comment; ownPost: boolean }) => {
   const { user } = useAuth();
   const remove = useDeleteComment();
 
@@ -22,7 +22,7 @@ export const CommentItem = ({ comment }: { comment: Comment }) => {
         <p className="text-xs text-muted-foreground">{formatDate(comment.timestamp)}</p>
         <p className="mt-2 whitespace-pre-line break-words">{comment.comment}</p>
       </div>
-      {user && comment.isMine && (
+      {user && (comment.isMine || ownPost) && (
         <ConfirmDialog
           title="Delete this comment?"
           confirmLabel="Yes, delete it"
