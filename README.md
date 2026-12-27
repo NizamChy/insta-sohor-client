@@ -108,6 +108,17 @@ firebase deploy --only hosting
 
 Photo and text posts, likes, follows and a personal feed.
 
+## Roadmap
+
+Live today: profiles, photo and text posts, likes, comments, follow and a Following feed.
+
+Planned next, in this order:
+
+1. **Safety:** report posts, comments and profiles; a moderation page for the admin; block people.
+2. **Privacy and account:** privacy policy and terms; delete your own account with everything in it.
+3. **Finding people:** search by name or username; follow straight from a post.
+4. **Notifications:** likes, comments and new followers.
+
 ## Author
 
 [Nizam Chowdhury](https://github.com/NizamChy)
