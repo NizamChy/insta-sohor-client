@@ -2,70 +2,37 @@ import { useContext } from "react";
 import { useLoaderData } from "react-router-dom";
 import { AuthContext } from "../../providers/AuthProvider";
 import Swal from "sweetalert2";
+import { api } from "../../api";
 
 const UpdateBlog = () => {
   const post = useLoaderData();
   const { user } = useContext(AuthContext);
-  const {
-    _id,
-    name,
-    title,
-    image,
-    category,
-    descriptionSummary,
-    descriptionDetail,
-    userPhotoURL,
-    userEmail,
-    timestamp,
-  } = post;
+  const { _id, name, title, image, category, descriptionSummary, descriptionDetail, userEmail } = post;
 
-  const handleUpdatePost = (event) => {
+  const handleUpdatePost = async (event) => {
     event.preventDefault();
 
     const form = event.target;
 
-    const name = form.name.value;
-    const title = form.title.value;
-    const image = form.image.value;
-    const category = form.category.value;
-    const descriptionSummary = form.descriptionSummary.value;
-    const descriptionDetail = form.descriptionDetail.value;
-
     const updatePost = {
-      name,
-      title,
-      image,
-      category,
-      descriptionSummary,
-      descriptionDetail,
-      userPhotoURL: user.photoURL, // Get the user's photoURL from the user object
-      userEmail: user.email, // Get the user's email from the user object
-      timestamp: new Date(), // Add a timestamp property with the current date and time
+      title: form.title.value,
+      image: form.image.value,
+      category: form.category.value,
+      descriptionSummary: form.descriptionSummary.value,
+      descriptionDetail: form.descriptionDetail.value,
     };
 
-    console.log(updatePost);
-
-    //send data to the server
-    fetch(`https://insta-sohor-server.vercel.app/allposts/${_id}`, {
-      method: "PUT",
-      headers: {
-        "content-type": "application/json",
-      },
-      body: JSON.stringify(updatePost),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        console.log(data);
-        if (data.modifiedCount > 0) {
-          Swal.fire({
-            title: "Done!",
-            text: "Your post successfully updated.",
-            icon: "success",
-            confirmButtonText: "Ok",
-          });
-        }
-      });
+    try {
+      await api(`/allposts/${_id}`, { method: "PUT", body: updatePost });
+      Swal.fire("Done!", "Your post successfully updated.", "success");
+    } catch (error) {
+      Swal.fire("Error", error.message, "error");
+    }
   };
+
+  if (user.email !== userEmail) {
+    return <p className="text-center text-red-500 my-20">Only the author can edit this post.</p>;
+  }
 
   //   <div>
   //   <h2 className="lg:text-2xl text-center font-semibold m-3">Update Blog : {title}</h2>
@@ -170,8 +137,8 @@ const UpdateBlog = () => {
                 placeholder="your name or email"
                 name="name"
                 className="input input-bordered w-full"
-                defaultValue={user ? user.displayName : ""}
-                readOnly={user ? true : false}
+                defaultValue={name}
+                readOnly
               />
             </label>
           </div>
@@ -186,6 +153,8 @@ const UpdateBlog = () => {
                 defaultValue={title}
                 placeholder="post title"
                 name="title"
+                required
+                maxLength={200}
                 className="input input-bordered w-full"
               />
             </label>
@@ -201,7 +170,8 @@ const UpdateBlog = () => {
             </label>
             <label className="input-group">
               <input
-                type="text"
+                type="url"
+                required
                 defaultValue={image}
                 placeholder="image url"
                 name="image"
@@ -288,6 +258,8 @@ const UpdateBlog = () => {
                 placeholder="Description Summary"
                 defaultValue={descriptionSummary}
                 name="descriptionSummary"
+                required
+                maxLength={1000}
                 className="input input-bordered w-full h-24" /* Increase the height (h-24) as needed */
               ></textarea>
             </label>
@@ -304,6 +276,8 @@ const UpdateBlog = () => {
                 placeholder="Description Detail"
                 defaultValue={descriptionDetail}
                 name="descriptionDetail"
+                required
+                maxLength={20000}
                 className="input input-bordered w-full h-24" /* Increase the height (h-24) as needed */
               ></textarea>
             </label>

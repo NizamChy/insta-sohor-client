@@ -1,8 +1,10 @@
 /* eslint-disable react/prop-types */
 
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import { api } from "../../api";
+import { AuthContext } from "../../providers/AuthProvider";
 
 // Postcard.jsx file
 const Postcard = ({ post }) => {
@@ -11,17 +13,16 @@ const Postcard = ({ post }) => {
   const {
     _id,
     name,
-    title,
+    title = "",
     image,
     category,
-    descriptionSummary,
-    descriptionDetail,
+    descriptionSummary = "",
     userPhotoURL,
-    userEmail,
     timestamp,
   } = post;
 
-  const [addedToWishlist, setAddedToWishlist] = useState(false);
+  const { user } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   // Convert the timestamp to a Date object
   const date = new Date(timestamp);
@@ -38,37 +39,22 @@ const Postcard = ({ post }) => {
     year: "numeric",
   });
 
-  const handleAddToWishlist = () => {
-
-    // console.log(post);
-
-      // const data = {...post};
-      // delete data._id;
-
-    // send data to server
-    fetch("https://insta-sohor-server.vercel.app/wishlist", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-      },
-      body: JSON.stringify(post),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        // console.log(data);
-        if (data.insertedId) {
-          setAddedToWishlist(true); // Mark as added to cart
-          Swal.fire({
-            title: "Success!",
-            html: "Post added to Wishlist successfully! &#x2705;",
-            icon: "success",
-            confirmButtonText: "OK",
-          });
-        }
-      });
+  const handleAddToWishlist = async () => {
+    if (!user) {
+      navigate("/login");
+      return;
     }
-
-  
+    try {
+      const data = await api("/wishlist", { method: "POST", body: { postId: _id } });
+      Swal.fire(
+        data.alreadyAdded
+          ? { title: "Already saved", text: "This post is already in your wishlist.", icon: "info" }
+          : { title: "Success!", text: "Post added to Wishlist successfully!", icon: "success" }
+      );
+    } catch (error) {
+      Swal.fire("Error", error.message, "error");
+    }
+  };
 
   return (
     <div className="m-10 mt-0">

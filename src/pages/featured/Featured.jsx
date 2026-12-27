@@ -8,8 +8,8 @@ const Featured = () => {
   const posts = useLoaderData();
 
   // Sort the posts based on the length of descriptionDetail in descending order
-  const sortedPosts = posts
-    .sort((a, b) => b.descriptionDetail.length - a.descriptionDetail.length)
+  const sortedPosts = [...posts]
+    .sort((a, b) => (b.descriptionDetail?.length ?? 0) - (a.descriptionDetail?.length ?? 0))
     .slice(0, 10);
 
   const tableData = sortedPosts.map((post, index) => ({

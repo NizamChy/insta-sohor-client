@@ -1,17 +1,16 @@
+/* eslint-disable react/prop-types */
 import { Link } from "react-router-dom";
-import Swal from "sweetalert2";
 
 const WishlistItem = ({ wishlistItem, handleRemove }) => {
   const {
     _id,
+    postId,
     name,
-    title,
+    title = "",
     image,
     category,
-    descriptionSummary,
-    descriptionDetail,
+    descriptionSummary = "",
     userPhotoURL,
-    userEmail,
     timestamp,
   } = wishlistItem;
 
@@ -61,7 +60,7 @@ const WishlistItem = ({ wishlistItem, handleRemove }) => {
           <div className="flex justify-between mt-2">
             {/* Details */}
             <div>
-              <Link to={`/allposts/${_id}`}>
+              <Link to={`/allposts/${postId}`}>
                 <button
                   type="button"
                   className="text-white bg-gradient-to-r from-cyan-500 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-cyan-300 dark:focus:ring-cyan-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 mb-2"

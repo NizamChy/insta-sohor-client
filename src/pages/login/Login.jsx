@@ -5,7 +5,7 @@ import { useContext } from "react";
 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { GoogleAuthProvider, getAuth, signInWithPopup } from "firebase/auth";
+import { GoogleAuthProvider, getAuth, sendPasswordResetEmail, signInWithPopup } from "firebase/auth";
 import { AuthContext } from "../../providers/AuthProvider";
 import app from "../../firebase/firebase.config";
 
@@ -20,13 +20,12 @@ const Login = () => {
     
 
     signInWithPopup(auth, provider)
-    .then(result => {
-      const user = result.user;
-      console.log(user);
+    .then(() => {
       navigate(location?.state ? location.state : "/");
     })
     .catch(error => {
-      console.log('error', error.message)
+      console.error(error)
+      toast.error("Google sign-in failed. Please try again.")
     })
   }
 
@@ -37,8 +36,7 @@ const Login = () => {
     const password = form.get("password");
 
     signIn(email, password)
-      .then((result) => {
-        console.log(result.user);
+      .then(() => {
         toast.success("Sign-in successful");
         setTimeout(() => {
           navigate(location?.state ? location.state : "/");
@@ -48,6 +46,17 @@ const Login = () => {
         console.error(error);
         toast.error("Sign-in failed. Please check your credentials.");
       });
+  };
+
+  const handleReset = (event) => {
+    const email = event.currentTarget.form.elements.email.value;
+    if (!email) {
+      toast.error("Type your email first.");
+      return;
+    }
+    sendPasswordResetEmail(auth, email)
+      .then(() => toast.success("If that account exists, a reset link is on its way."))
+      .catch(() => toast.error("Could not send the reset email."));
   };
 
   return (
@@ -89,6 +98,9 @@ const Login = () => {
                     className="input input-bordered"
                     required
                   />
+                  <button type="button" onClick={handleReset} className="link link-hover text-sm self-start mt-1">
+                    Forgot password?
+                  </button>
                 </div>
                 <div className="form-control mt-6">
                   <button

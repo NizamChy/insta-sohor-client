@@ -28,7 +28,7 @@ const AllBlogs = () => {
   const filteredPosts = posts.filter((post) => {
     const categoryMatch =
       selectedCategory === "All" || post.category === selectedCategory;
-    const titleMatch = post.title.toLowerCase().includes(searchTitle.toLowerCase());
+    const titleMatch = (post.title ?? "").toLowerCase().includes(searchTitle.toLowerCase());
     return categoryMatch && titleMatch;
   });
 

@@ -2,13 +2,18 @@ import { useLoaderData } from "react-router-dom";
 import Postcard from "../allBlogs/Postcard";
 
 const RecentBlogs = () => {
-  // Get the posts and sort them by timestamp in descending order
-  const posts = useLoaderData().sort((a, b) => {
-    // Convert timestamps to Date objects for comparison
-    const timestampA = new Date(a.timestamp);
-    const timestampB = new Date(b.timestamp);
-    return timestampB - timestampA; // Sort in descending order
-  });
+  const loaded = useLoaderData();
+
+  if (!loaded) {
+    return (
+      <p className="text-center text-red-500 my-20">
+        Recent posts could not be loaded. Please refresh in a moment.
+      </p>
+    );
+  }
+
+  // Newest first
+  const posts = [...loaded].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
   const recentPosts = posts.slice(0, 6);
 
