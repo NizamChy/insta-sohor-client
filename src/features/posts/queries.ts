@@ -54,8 +54,10 @@ export const useDeletePost = (id: string) => {
   return useMutation({
     mutationFn: () => deletePost(id),
     onSuccess: () => {
-      // Mark the lists as old without asking again for the post that is gone.
-      client.invalidateQueries({ queryKey: ["posts"], refetchType: "none" });
+      // Lists on screen reload at once. The deleted post itself is not asked for again.
+      client.invalidateQueries({ queryKey: ["posts", "one"], refetchType: "none" });
+      client.invalidateQueries({ queryKey: ["posts", "list"] });
+      client.invalidateQueries({ queryKey: ["posts", "user"] });
       client.removeQueries({ queryKey: ["private", "wishlist"] });
     },
   });
