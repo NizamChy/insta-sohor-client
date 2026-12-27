@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -32,9 +32,8 @@ export const SaveButton = ({ postId }: { postId: string }) => {
       disabled={save.isPending}
       aria-label="Add to wishlist"
       title="Add to wishlist"
-      className="text-pink-600"
     >
-      <Heart className="h-6 w-6" aria-hidden="true" />
+      <Bookmark className="h-5 w-5" aria-hidden="true" />
     </Button>
   );
 };

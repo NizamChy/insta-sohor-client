@@ -45,8 +45,7 @@ const PostDetail = ({ post }: { post: Post }) => {
         </div>
       )}
 
-      {/* The server does not let authors comment on their own post. */}
-      <Comments postId={post._id} canComment={!post.isMine} />
+      <Comments postId={post._id} ownPost={post.isMine} />
     </div>
   );
 };

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { formatDate } from "@/lib/formatDate";
+import { LikeButton } from "./LikeButton";
 import { useDeletePost } from "./queries";
 import type { Post } from "./types";
 
@@ -100,14 +101,18 @@ export const PostCard = ({
         )}
 
         <div className="mt-3 flex items-center justify-between gap-3 border-t px-3 py-1">
-          {action ?? <span />}
+          {post.likeCount !== undefined && (
+            <LikeButton postId={postId} liked={Boolean(post.likedByMe)} count={post.likeCount} />
+          )}
           {!full && (
             <Button asChild variant="ghost" size="sm">
               <Link to={href}>
                 <MessageCircle className="h-5 w-5" aria-hidden="true" /> Comments
+                {Boolean(post.commentCount) && ` (${post.commentCount})`}
               </Link>
             </Button>
           )}
+          {action ?? <span />}
         </div>
       </Card>
     </article>
