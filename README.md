@@ -1,85 +1,102 @@
-# InstaSohor - Blog Website
+# Insta Sohor — Web Client
 
-InstaSohor is a fully-featured blog website built using React, Firebase, React Router, Node, Express, and MongoDB. It offers a comprehensive set of functionalities for both bloggers and readers. Here's a summary of the project:
+A social web app where people share posts with a photo, comment on each other's posts and save the ones they like.
 
-## Project Description
+**Live:** https://insta-sohor.web.app · **API:** [insta-sohor-server](https://github.com/NizamChy/insta-sohor-server)
 
-- **Live Site URL:** [InstaSohor](https://insta-sohor.web.app/)
-  - Experience a seamless and feature-rich blog platform.
+## Features
 
-- **User-friendly Interface:**
-  - InstaSohor's home page features a clean and user-friendly interface, including a simple navbar, a striking hero section, recent blog posts, a newsletter subscription section, and a footer. The navigation bar provides easy access to key sections of the website.
+- Sign up with email and password (with email verification) or with Google
+- Create, edit and delete your own posts
+- Comment on other people's posts
+- Save posts to a wishlist
+- Search by title, filter by category, load more as you go
+- Featured list and a simple profile page
+- Responsive layout for phone, tablet and desktop, with loading, empty and error states
 
-- **User Authentication:**
-  - Users can create an account or log in using email and password authentication. Additionally, they have the option to log in via Google.
+## Tech stack
 
-- **Blog Management:**
-  - Bloggers can add, update, and manage their blog posts with ease. The platform allows users to upload a blog title, image URL, category, short description, and a detailed long description.
+| Area | Tools |
+| --- | --- |
+| UI | React 18, Tailwind CSS 3, daisyUI |
+| Routing and data | React Router 7 (route loaders, lazy pages) |
+| Authentication | Firebase Authentication |
+| Feedback | SweetAlert2, React Toastify |
+| Build | Vite 6, ESLint |
+| Hosting | Firebase Hosting |
 
-- **Wishlist Feature:**
-  - Readers can add their favorite blogs to their wishlist for quick access. The wishlist page displays the user's selected blogs, providing an enhanced user experience.
+## Architecture
 
-- **Blog Filtering and Search:**
-  - The "All Blogs" page allows users to filter blogs by category and search for specific blogs by title. It enhances the discoverability of content on the platform.
+```
+Browser ── React app (Firebase Hosting)
+   │
+   ├── Firebase Authentication ── issues an ID token
+   │
+   └── REST API (Vercel) ── verifies the token ── MongoDB Atlas
+```
 
-- **Featured Blogs:**
-  - The "Featured Blogs" page showcases the top 10 posts based on the length of the long description. Users can easily find and explore the most engaging content on the platform.
+The client never decides who owns something: it sends the Firebase ID token and the server does the checks.
 
-- **Responsive Design:**
-  - The website is fully responsive, ensuring a consistent and optimal user experience on desktop, tablet, and mobile devices.
+## Getting started
 
-- **Third-party Authentication:**
-  - Users have the convenience of logging in through popular third-party authentication providers, improving user accessibility.
+Requirements: Node.js 20 or newer, a Firebase project with Email/Password and Google sign-in enabled.
 
-- **Custom Error Handling:**
-  - The project includes custom error handling for login and registration, providing clear error messages and feedback to users.
+```bash
+git clone https://github.com/NizamChy/insta-sohor-client.git
+cd insta-sohor-client
+npm install
+npm run dev        # http://localhost:5173
+```
 
-- **Additional Resources:**
-  - Images can be hosted from any source, and the project can be configured for hosting the server side on Vercel and the client side on Firebase for a seamless deployment.
+### Environment variables
 
-## Getting Started
+Create `.env.local` with your Firebase web app configuration:
 
-To run this project locally and explore its features:
+| Name | Value |
+| --- | --- |
+| `VITE_apiKey` | Firebase `apiKey` |
+| `VITE_authDomain` | Firebase `authDomain` |
+| `VITE_projectId` | Firebase `projectId` |
+| `VITE_storageBucket` | Firebase `storageBucket` |
+| `VITE_messagingSenderId` | Firebase `messagingSenderId` |
+| `VITE_appId` | Firebase `appId` |
+| `VITE_API_URL` | Optional. API address; defaults to the live API. Use `http://localhost:5000` with a local server |
 
-1. Clone the repository to your local machine.
+## Scripts
 
-2. Install the necessary dependencies using `npm install` for both the client and server folders.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run lint` | Check the code with ESLint |
+| `npm run build` | Build for production into `dist/` |
+| `npm run preview` | Serve the production build locally |
 
-3. Set up your Firebase and MongoDB configurations.
+## Project structure
 
-4. Start the server by running `npm start` in the server folder.
+```
+src/
+├── components/   Reusable UI: header, post card and form, auth pieces, states
+├── pages/        One folder per screen
+├── layout/       Shared page frame
+├── routes/       Routes, loaders and the private route guard
+├── providers/    Authentication context
+├── firebase/     Firebase setup and Google sign-in
+├── constants/    Post categories
+├── utils/        Small helpers
+└── api.js        The one place that talks to the server
+```
 
-5. Start the client by running `npm start` in the client folder.
+## Deployment
 
-6. Visit [http://localhost:3000](http://localhost:3000) in your browser to access the local instance of InstaSohor.
+```bash
+npm run build
+firebase deploy --only hosting
+```
 
-7. Explore the website's features, create an account, and test out the functionality.
+## Roadmap
 
-## Live Demo
+User profiles with usernames and photo upload, likes, follows and a personal feed, along with a move to TypeScript.
 
-You can access the live version of InstaSohor at [https://insta-sohor.web.app/](https://insta-sohor.web.app/). Experience the power of this feature-rich blog platform and enjoy creating and reading blogs.
+## Author
 
-## Technologies Used
-
-- React
-- Firebase
-- React Router
-- Node.js
-- Express
-- MongoDB
-- Ka-table (for featured blogs table)
-- React-data-table (for featured blogs table)
-- Mui-datatables (for featured blogs table)
-- React-table-library (for featured blogs table)
-
-## Feedback and Contributions
-
-Feel free to provide feedback or contribute to the project. We welcome any suggestions or improvements to make InstaSohor even better.
-
-## Contributors
-
-- [Nizam Chowdhury]
-
----
-
-Enjoy exploring the world of blogs with InstaSohor!
+[Nizam Chowdhury](https://github.com/NizamChy)
