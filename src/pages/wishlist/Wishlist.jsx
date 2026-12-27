@@ -2,16 +2,19 @@ import { useState, useEffect } from "react";
 
 import Swal from "sweetalert2";
 import WishlistItem from "./WishlistItem";
+import { api } from "../../api";
 
 const Wishlist = () => {
   const [wishlistItems, setWishlistItems] = useState([]);
+  const [status, setStatus] = useState("loading");
 
   useEffect(() => {
-    fetch("https://insta-sohor-server.vercel.app/wishlist")
-      .then((response) => response.json())
+    api("/wishlist")
       .then((data) => {
         setWishlistItems(data);
-      });
+        setStatus("ready");
+      })
+      .catch(() => setStatus("error"));
   }, []);
 
   const handleRemove = (_id) => {
@@ -25,18 +28,12 @@ const Wishlist = () => {
       confirmButtonText: "Yes, remove it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`https://insta-sohor-server.vercel.app/wishlist/${_id}`, {
-          method: "DELETE",
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            if (data.deletedCount > 0) {
-              Swal.fire("Done!", "Post has been removed.", "success");
-              setWishlistItems(
-                wishlistItems.filter((item) => item._id !== _id)
-              );
-            }
-          });
+        api(`/wishlist/${_id}`, { method: "DELETE" })
+          .then(() => {
+            Swal.fire("Done!", "Post has been removed.", "success");
+            setWishlistItems((items) => items.filter((item) => item._id !== _id));
+          })
+          .catch((error) => Swal.fire("Error", error.message, "error"));
       }
     });
   };
@@ -45,7 +42,9 @@ const Wishlist = () => {
     <div>
       <div>
         <h2 className="lg:text-2xl text-center font-semibold m-3">
-          Wishlist : {wishlistItems.length} posts
+          {status === "loading" && "Loading your wishlist..."}
+          {status === "error" && "Your wishlist could not be loaded. Please try again."}
+          {status === "ready" && `Wishlist : ${wishlistItems.length} posts`}
         </h2>
       </div>
 

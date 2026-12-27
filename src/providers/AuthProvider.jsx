@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 // AuthProvider.jsx 
 
 import { createContext, useEffect, useState } from "react";

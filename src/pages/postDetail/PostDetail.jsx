@@ -1,10 +1,12 @@
 //PostDetail.jsx file
 
 import { useContext } from "react";
-import { Link, useLoaderData } from "react-router-dom";
+import { Link, useLoaderData, useNavigate } from "react-router-dom";
+import { api } from "../../api";
 import { AuthContext } from "../../providers/AuthProvider";
 import Swal from "sweetalert2";
 import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { useState } from "react";
 import { useEffect } from "react";
 import CommentCards from "./CommentCards";
@@ -32,14 +34,10 @@ const PostDetail = () => {
   const [comments, setComments] = useState([]);
 
   useEffect(() => {
-    // Fetch comments for the specific post
-    fetch("https://insta-sohor-server.vercel.app/comment")
-      .then((res) => res.json())
-      .then((data) => {
-        // Filter comments based on postId equal to _id
-        const postComments = data.filter((comment) => comment.postId === _id);
-        setComments(postComments);
-      });
+    // Comments for this post only
+    api(`/comment?postId=${_id}`)
+      .then(setComments)
+      .catch(() => toast.error("Comments could not be loaded."));
   }, [_id]);
 
   // ... (Previous code)
@@ -56,14 +54,9 @@ const PostDetail = () => {
     year: "numeric",
   });
 
-  const handleUpdatePost = () => {
-    // Handle updating the post here
-    // You can implement this function to update the post data
-  };
+  const navigate = useNavigate();
 
   const handleDeletePost = (_id) => {
-    console.log(_id);
-
     Swal.fire({
       title: "Are you sure?",
       text: "You won't be able to revert this!",
@@ -74,86 +67,48 @@ const PostDetail = () => {
       confirmButtonText: "Yes, remove it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`https://insta-sohor-server.vercel.app/allposts/${_id}`, {
-          method: "DELETE",
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            console.log(data);
-            if (data.deletedCount > 0) {
-              Swal.fire("Done!", "Post has been deleted.", "success");
-
-              setTimeout(() => {
-                window.location.href = "/";
-              }, 2000);
-            }
-          });
+        api(`/allposts/${_id}`, { method: "DELETE" })
+          .then(() => {
+            Swal.fire("Done!", "Post has been deleted.", "success");
+            navigate("/");
+          })
+          .catch((error) => Swal.fire("Error", error.message, "error"));
       }
     });
   };
 
   const [commentInput, setCommentInput] = useState("");
+  const [sending, setSending] = useState(false);
 
   const handleAddComment = async (event) => {
     event.preventDefault();
 
-    if (user.email !== userEmail) {
-      const form = event.target;
-      const name = user.displayName;
-      const commenterEmail = user.email;
-      const photo = user?.photoURL;
-      const postId = _id;
-      const postTitle = title;
-      const comment = form.comment.value;
-      const postImage = image;
-
-      const newComment = {
-        name,
-        commenterEmail,
-        photo,
-        comment,
-        postId,
-        postTitle,
-        postImage,
-        timestamp: new Date(),
-      };
-
-      console.log(newComment);
-
-      try {
-        // Send data to the server
-        const response = await fetch("https://insta-sohor-server.vercel.app/comment", {
-          method: "POST",
-          headers: {
-            "content-type": "application/json",
-          },
-          body: JSON.stringify(newComment),
-        });
-
-        const data = await response.json();
-
-        if (data.insertedId) {
-
-          // Reload the page after 1 second
-          setTimeout(() => {
-            window.location.reload();
-          }, 1000);
-          // Update the local state immediately after adding the new comment
-          setComments((prevComments) => [...prevComments, newComment]);
-
-          // Clear the comment input field
-          setCommentInput("");
-
-          // Display a success toast
-          toast.success("Comment added.");
-        }
-      } catch (error) {
-        console.error("Error adding comment:", error);
-      }
-    } else {
+    if (user.email === userEmail) {
       toast.error("Author can't comment on their own blog.");
+      return;
+    }
+    if (!commentInput.trim()) {
+      toast.error("Write a comment first.");
+      return;
+    }
+
+    setSending(true);
+    try {
+      const data = await api("/comment", {
+        method: "POST",
+        body: { postId: _id, comment: commentInput },
+      });
+      setComments((prev) => [...prev, data.comment]);
+      setCommentInput("");
+      toast.success("Comment added.");
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setSending(false);
     }
   };
+
+  const removeComment = (id) => setComments((prev) => prev.filter((c) => c._id !== id));
 
   return (
     <div className="lg:flex max-w-screen-xl mx-auto p-4">
@@ -218,7 +173,6 @@ const PostDetail = () => {
               <Link to={`/updateblog/${_id}`}>
                 <button
                   className="hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-cyan-300 bg-cyan-500 text-white p-2 rounded"
-                  onClick={handleUpdatePost}
                 >
                   Update Post
                 </button>
@@ -274,6 +228,7 @@ const PostDetail = () => {
             <div>
               <button
                 type="submit"
+                disabled={sending}
                 className="text-white bg-gradient-to-r from-cyan-500 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-cyan-300 p-2 rounded mt-2"
               >
                 Add Comment
@@ -291,12 +246,12 @@ const PostDetail = () => {
             <br />
           </div>
           <ul>
-            {comments
+            {[...comments]
               .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
               .map((comment) => (
                 <li key={comment._id}>
                   <CommentCards comment={comment}
-                  setComments={setComments}></CommentCards>
+                  onDeleted={removeComment}></CommentCards>
                 </li>
               ))}
           </ul>

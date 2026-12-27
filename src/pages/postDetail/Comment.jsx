@@ -1,12 +1,14 @@
 // Comment.jsx file
 
+import { useState } from "react";
 import { useLoaderData } from "react-router-dom";
 import CommentCards from "./CommentCards";
 
 
 const Comment = () => {
 
-  const comments = useLoaderData();
+  const [comments, setComments] = useState(useLoaderData());
+  const removeComment = (id) => setComments((prev) => prev.filter((c) => c._id !== id));
 
   return (
     <div>
@@ -16,7 +18,8 @@ const Comment = () => {
       {
         comments.map(comment => <CommentCards
         key={comment._id}
-        comment={comment}></CommentCards>)
+        comment={comment}
+        onDeleted={removeComment}></CommentCards>)
       }
       </div>
 

@@ -115,7 +115,7 @@ const Navbar = () => {
             </li>
 
             {/* login  */}
-            <li className="hidden lg:flex">
+            {!user && <li className="hidden lg:flex">
               <NavLink
                 to="/register"
                 className={({ isActive, isPending }) =>
@@ -128,7 +128,7 @@ const Navbar = () => {
               >
                 Register
               </NavLink>
-            </li>
+            </li>}
             {user ? (
               <li
                 onClick={handleSignOut}
@@ -255,7 +255,7 @@ const Navbar = () => {
                   </NavLink>
                 )}
               </li>
-              <li>
+              {!user && <li>
                 <NavLink
                   to="/register"
                   className={({ isActive, isPending }) =>
@@ -269,7 +269,7 @@ const Navbar = () => {
                 >
                   Register
                 </NavLink>
-              </li>
+              </li>}
             </ul>
           </div>
         </div>

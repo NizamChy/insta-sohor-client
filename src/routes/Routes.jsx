@@ -15,6 +15,7 @@ import UpdateBlog from "../pages/updateBlog/UpdateBlog";
 import PrivateRoute from "./PrivateRoute";
 import Comment from "../pages/postDetail/Comment";
 import Profile from "../pages/profile/Profile";
+import { load } from "../api";
 
 const router = createBrowserRouter([
   {
@@ -23,9 +24,13 @@ const router = createBrowserRouter([
     errorElement: <ErrorPage></ErrorPage>,
     children: [
       {
+        errorElement: <ErrorPage></ErrorPage>,
+        children: [
+      {
         path: "/",
         element: <Home></Home>,
-        loader: () => fetch("https://insta-sohor-server.vercel.app/allposts"),
+        // The rest of the home page still shows when the posts cannot be loaded.
+        loader: () => load("/allposts").catch(() => null),
       },
       {
         path: "/addblog",
@@ -35,22 +40,21 @@ const router = createBrowserRouter([
         path: "/updateblog/:id",
         element: <PrivateRoute><UpdateBlog></UpdateBlog></PrivateRoute>,
         loader: ({ params }) =>
-          fetch(`https://insta-sohor-server.vercel.app/allposts/${params.id}`),
+          load(`/allposts/${params.id}`),
       },
       {
         path: "/allblogs",
         element: <AllBlogs></AllBlogs>,
-        loader: () => fetch("https://insta-sohor-server.vercel.app/allposts"),
+        loader: () => load("/allposts"),
       },
       {
         path: "/featured",
         element: <Featured></Featured>,
-        loader: () => fetch("https://insta-sohor-server.vercel.app/allposts"),
+        loader: () => load("/allposts"),
       },
       {
         path: "/wishlist",
         element: <PrivateRoute><Wishlist></Wishlist></PrivateRoute>,
-        loader: () => fetch("https://insta-sohor-server.vercel.app/wishlist"),
       },
 
       {
@@ -59,7 +63,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/profile",
-        element: <Profile></Profile>,
+        element: <PrivateRoute><Profile></Profile></PrivateRoute>,
       },
       {
         path: "/login",
@@ -69,14 +73,16 @@ const router = createBrowserRouter([
         path: "/allposts/:id", // Add the new route for post detail
         element: <PrivateRoute><PostDetail></PostDetail></PrivateRoute>,
         loader: ({ params }) =>
-          fetch(`https://insta-sohor-server.vercel.app/allposts/${params.id}`),
+          load(`/allposts/${params.id}`),
           
       },  
       {
         path: "/comment",
         element: <PrivateRoute>   <Comment></Comment>     </PrivateRoute>,
-        loader: () => fetch("https://insta-sohor-server.vercel.app/comment"),
+        loader: () => load("/comment"),
       },     
+        ],
+      },
     ],
   },
 ]);

@@ -1,13 +1,10 @@
-import { useContext } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import { GoogleAuthProvider, getAuth, signInWithPopup } from "firebase/auth";
 import app from "../../firebase/firebase.config";
-import { AuthContext } from "../../providers/AuthProvider";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 
 const Register = () => {
-  const { createUser } = useContext(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -15,13 +12,12 @@ const Register = () => {
   const provider = new GoogleAuthProvider();
   const handleGoogle = () => {
     signInWithPopup(auth, provider)
-      .then((result) => {
-        const user = result.user;
-        console.log(user);
+      .then(() => {
         navigate(location?.state ? location.state : "/");
       })
       .catch((error) => {
-        console.log("error", error.message);
+        console.error(error);
+        toast.error("Google sign-in failed. Please try again.");
       });
   };
 
@@ -35,7 +31,7 @@ const Register = () => {
 
     const minLength = 6;
     const hasCapitalLetter = /[A-Z]/.test(password);
-    const hasSpecialCharacter = /[!@#$%^&*()_+{}\[\]:;<>,.?~\\/\-]/.test(
+    const hasSpecialCharacter = /[!@#$%^&*()_+{}[\]:;<>,.?~\\/-]/.test(
       password
     );
 
@@ -60,10 +56,8 @@ const Register = () => {
         updateProfile(result.user, {
           displayName: name,
           photoURL: userPhoto,
-          email: email,
         })
           .then(() => {
-            console.log(result.user);
             toast.success("Sign-up successful");
             navigate(location?.state ? location.state : "/");
 
@@ -73,7 +67,8 @@ const Register = () => {
             }, 2000); // 2000 milliseconds = 2 seconds
           })
           .catch((error) => {
-            console.error("Error updating displayName: ", error);
+            console.error(error);
+            toast.error("Account created, but your name could not be saved.");
           });
 
         // new user has been created

@@ -4,7 +4,8 @@ import { ToastContainer, toast } from "react-toastify";
 const Newsletter = () => {
 
   const handleSubscribe = (e) => {
-    
+    e.preventDefault()
+    e.target.reset()
     toast.success("Thank You!")
 
   }

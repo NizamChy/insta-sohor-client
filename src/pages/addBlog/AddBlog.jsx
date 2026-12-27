@@ -2,56 +2,32 @@ import Swal from "sweetalert2";
 
 import { useContext } from "react";
 import { AuthContext } from "../../providers/AuthProvider";
+import { api } from "../../api";
 
 const AddBlog = () => {
   const { user } = useContext(AuthContext);
 
-  const handleAddPost = (event) => {
+  const handleAddPost = async (event) => {
     event.preventDefault();
 
     const form = event.target;
 
-    const name = form.name.value;
-    const title = form.title.value;
-    const image = form.image.value;
-    const category = form.category.value;
-    const descriptionSummary = form.descriptionSummary.value;
-    const descriptionDetail = form.descriptionDetail.value;
-
+    // Author, photo and time are filled in by the server from the login.
     const newPost = {
-      name,
-      title,
-      image,
-      category,
-      descriptionSummary,
-      descriptionDetail,
-      userPhotoURL: user?.photoURL, // Get the user's photoURL from the user object
-      userEmail: user?.email, // Get the user's email from the user object
-      timestamp: new Date(), // Add a timestamp property with the current date and time
+      title: form.title.value,
+      image: form.image.value,
+      category: form.category.value,
+      descriptionSummary: form.descriptionSummary.value,
+      descriptionDetail: form.descriptionDetail.value,
     };
 
-    console.log(newPost);
-
-    //send data to the server
-    fetch("https://insta-sohor-server.vercel.app/allposts", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-      },
-      body: JSON.stringify(newPost),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        console.log(data);
-        if (data.insertedId) {
-          Swal.fire({
-            title: "Shared!",
-            text: "Your post was shared.",
-            icon: "success",
-            confirmButtonText: "Ok",
-          });
-        }
-      });
+    try {
+      await api("/allposts", { method: "POST", body: newPost });
+      form.reset();
+      Swal.fire("Shared!", "Your post was shared.", "success");
+    } catch (error) {
+      Swal.fire("Error", error.message, "error");
+    }
   };
 
   return (
@@ -149,7 +125,7 @@ const AddBlog = () => {
                 placeholder="your name or email"
                 name="name"
                 className="input input-bordered w-full"
-                defaultValue={user ? user.displayName : ""}
+                defaultValue={user?.displayName || user?.email || ""}
                 readOnly={user ? true : false}
               />
             </label>
@@ -164,6 +140,8 @@ const AddBlog = () => {
                 type="text"
                 placeholder="post title"
                 name="title"
+                required
+                maxLength={200}
                 className="input input-bordered w-full"
               />
             </label>
@@ -179,9 +157,10 @@ const AddBlog = () => {
             </label>
             <label className="input-group">
               <input
-                type="text"
+                type="url"
                 placeholder="image url"
                 name="image"
+                required
                 className="input input-bordered w-full"
               />
             </label>
@@ -260,6 +239,8 @@ const AddBlog = () => {
               <textarea
                 placeholder="Description Summary"
                 name="descriptionSummary"
+                required
+                maxLength={1000}
                 className="input input-bordered w-full h-24" /* Increase the height (h-24) as needed */
               ></textarea>
             </label>
@@ -275,6 +256,8 @@ const AddBlog = () => {
               <textarea
                 placeholder="Description Detail"
                 name="descriptionDetail"
+                required
+                maxLength={20000}
                 className="input input-bordered w-full h-24" /* Increase the height (h-24) as needed */
               ></textarea>
             </label>

@@ -11,7 +11,10 @@ import AuthProvider from './providers/AuthProvider.jsx';
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
      <AuthProvider>
-     <RouterProvider router={router} />
+     <RouterProvider
+       router={router}
+       fallbackElement={<span className="loading loading-md loading-spinner text-info block mx-auto mt-20"></span>}
+     />
      </AuthProvider>
   </React.StrictMode>,
 )

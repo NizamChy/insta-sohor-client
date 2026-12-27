@@ -1,10 +1,12 @@
+/* eslint-disable react/prop-types */
 // CommentCards.jsx file
 
 import { useContext } from "react";
 import Swal from "sweetalert2";
 import { AuthContext } from "../../providers/AuthProvider";
+import { api } from "../../api";
 
-const CommentCards = ({ comment, setComments }) => {
+const CommentCards = ({ comment, onDeleted }) => {
 
 
   const { user } = useContext(AuthContext);
@@ -14,9 +16,7 @@ const CommentCards = ({ comment, setComments }) => {
     commenterEmail,
     photo,
     comment: addedComment,
-    postTitle,
     timestamp,
-    postImage,
   } = comment;
 
   // Convert the timestamp to a Date object
@@ -35,8 +35,6 @@ const CommentCards = ({ comment, setComments }) => {
   const canDeletePost = user && user.email === commenterEmail;
 
   const handleDeleteComment = (_id) => {
-    console.log(_id);
-
     Swal.fire({
       title: "Are you sure?",
       text: "You won't be able to revert this!",
@@ -48,29 +46,13 @@ const CommentCards = ({ comment, setComments }) => {
     }).then((result) => {
       if (result.isConfirmed) {
 
-         // Update the local state by calling the setComments function
-         setComments((prevComments) =>
-         prevComments.filter((comment) => comment._id !== _id)
-       );
-
-        fetch(`https://insta-sohor-server.vercel.app/comment/${_id}`, {
-          method: "DELETE",
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            console.log(data);
-            if (data.deletedCount > 0) {
-             
-              Swal.fire("Done!", "Comment has been deleted.", "success");
-              
-            }
+        // Remove it from the screen only once the server has deleted it.
+        api(`/comment/${_id}`, { method: "DELETE" })
+          .then(() => {
+            onDeleted(_id);
+            Swal.fire("Done!", "Comment has been deleted.", "success");
           })
-          .catch((error) => {
-            console.error("Error deleting comment:", error);
-            // If an error occurs during the deletion, revert the local state change
-            setComments((prevComments) => [...prevComments, comment]);
-            Swal.fire("Error", "Failed to delete comment.", "error");
-          });
+          .catch((error) => Swal.fire("Error", error.message, "error"));
       }
     });
   };
@@ -93,9 +75,6 @@ const CommentCards = ({ comment, setComments }) => {
                 <p className="relative text-xl whitespace-nowrap truncate overflow-hidden">
                   {name}
                 </p>
-                <a className="text-gray-500 text-xl" href="#">
-                  <i className="fa-solid fa-trash"></i>
-                </a>
               </div>
               <p className="text-gray-400 text-sm">
                 {/* 20 April 2022, at 14:88 PM */}
