@@ -16,14 +16,16 @@ A social web app where people share posts with a photo, comment on each other's 
 
 ## Tech stack
 
-| Area | Tools |
-| --- | --- |
-| UI | React 18, Tailwind CSS 3, daisyUI |
-| Routing and data | React Router 7 (route loaders, lazy pages) |
-| Authentication | Firebase Authentication |
-| Feedback | SweetAlert2, React Toastify |
-| Build | Vite 6, ESLint |
-| Hosting | Firebase Hosting |
+| Area              | Tools                                                                         |
+| ----------------- | ----------------------------------------------------------------------------- |
+| Language          | TypeScript (strict)                                                           |
+| UI                | React 18, Tailwind CSS 3, shadcn-style components on Radix UI, Sonner, Lucide |
+| Data              | TanStack Query                                                                |
+| Forms             | React Hook Form with Zod                                                      |
+| Routing           | React Router 7 (lazy pages)                                                   |
+| Authentication    | Firebase Authentication                                                       |
+| Quality           | ESLint, Prettier, Vitest, GitHub Actions                                      |
+| Build and hosting | Vite 6, Firebase Hosting                                                      |
 
 ## Architecture
 
@@ -52,38 +54,46 @@ npm run dev        # http://localhost:5173
 
 Create `.env.local` with your Firebase web app configuration:
 
-| Name | Value |
-| --- | --- |
-| `VITE_apiKey` | Firebase `apiKey` |
-| `VITE_authDomain` | Firebase `authDomain` |
-| `VITE_projectId` | Firebase `projectId` |
-| `VITE_storageBucket` | Firebase `storageBucket` |
-| `VITE_messagingSenderId` | Firebase `messagingSenderId` |
-| `VITE_appId` | Firebase `appId` |
-| `VITE_API_URL` | Optional. API address; defaults to the live API. Use `http://localhost:5000` with a local server |
+| Name                     | Value                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| `VITE_apiKey`            | Firebase `apiKey`                                                                                |
+| `VITE_authDomain`        | Firebase `authDomain`                                                                            |
+| `VITE_projectId`         | Firebase `projectId`                                                                             |
+| `VITE_storageBucket`     | Firebase `storageBucket`                                                                         |
+| `VITE_messagingSenderId` | Firebase `messagingSenderId`                                                                     |
+| `VITE_appId`             | Firebase `appId`                                                                                 |
+| `VITE_API_URL`           | Optional. API address; defaults to the live API. Use `http://localhost:5000` with a local server |
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run lint` | Check the code with ESLint |
-| `npm run build` | Build for production into `dist/` |
-| `npm run preview` | Serve the production build locally |
+| Command             | What it does                                               |
+| ------------------- | ---------------------------------------------------------- |
+| `npm run dev`       | Start the dev server                                       |
+| `npm run lint`      | Check the code with ESLint                                 |
+| `npm run format`    | Format the code with Prettier (`format:check` only checks) |
+| `npm run typecheck` | Check types with TypeScript                                |
+| `npm test`          | Run the unit tests                                         |
+| `npm run build`     | Type check, then build for production into `dist/`         |
+| `npm run preview`   | Serve the production build locally                         |
+
+CI runs lint, format check, type check, tests and build on every pull request and push to `main`.
 
 ## Project structure
 
 ```
 src/
-├── components/   Reusable UI: header, post card and form, auth pieces, states
-├── pages/        One folder per screen
-├── layout/       Shared page frame
-├── routes/       Routes, loaders and the private route guard
-├── providers/    Authentication context
-├── firebase/     Firebase setup and Google sign-in
-├── constants/    Post categories
-├── utils/        Small helpers
-└── api.js        The one place that talks to the server
+├── app/           Entry point, router, layout and error page
+├── features/      One folder per feature: its pages, components, API calls and queries
+│   ├── auth/
+│   ├── posts/
+│   ├── comments/
+│   ├── wishlist/
+│   ├── profile/
+│   └── home/
+├── components/
+│   ├── ui/        Reusable building blocks: button, form field, dialog, states
+│   └── layout/    Navbar, footer, not-found page
+└── lib/           API client, Firebase setup, query client, helpers
 ```
 
 ## Deployment
@@ -95,7 +105,7 @@ firebase deploy --only hosting
 
 ## Roadmap
 
-User profiles with usernames and photo upload, likes, follows and a personal feed, along with a move to TypeScript.
+User profiles with usernames and photo upload, likes, follows and a personal feed.
 
 ## Author
 
