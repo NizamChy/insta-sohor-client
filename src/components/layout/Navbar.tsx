@@ -95,6 +95,11 @@ export const Navbar = () => {
                     Profile
                   </NavLink>
                 </DropdownMenuItem>
+                <DropdownMenuItem asChild className="p-0">
+                  <NavLink to="/settings" className={linkClass}>
+                    Settings
+                  </NavLink>
+                </DropdownMenuItem>
                 {me?.isAdmin && (
                   <DropdownMenuItem asChild className="p-0">
                     <NavLink to="/admin" className={linkClass}>

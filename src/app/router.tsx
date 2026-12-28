@@ -51,6 +51,7 @@ export const router = createBrowserRouter([
           privatePage("/updateblog/:id", () => import("@/features/posts/EditPostPage")),
           privatePage("/wishlist", () => import("@/features/wishlist/WishlistPage")),
           privatePage("/profile", () => import("@/features/profile/ProfilePage")),
+          privatePage("/settings", () => import("@/features/settings/SettingsPage")),
           privatePage("/comment", () => import("@/features/comments/AllCommentsPage")),
           privatePage("/admin", () => import("@/features/moderation/AdminPage")),
         ],
