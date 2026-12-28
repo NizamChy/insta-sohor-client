@@ -11,6 +11,9 @@ export interface Profile {
   createdAt: string;
 }
 
+// Only GET /me says isAdmin; the update responses leave it out.
+export type Me = Profile & { isAdmin: boolean };
+
 export type PublicProfile = Profile & {
   isMe: boolean;
   isFollowing: boolean;
@@ -20,7 +23,7 @@ export type PublicProfile = Profile & {
 
 const userPath = (username: string) => `/users/${encodeURIComponent(username)}`;
 
-export const fetchMe = () => api<Profile>("/me");
+export const fetchMe = () => api<Me>("/me");
 export const updateMe = (body: Partial<ProfileValues> & { photo?: string }) =>
   api<Profile>("/me", { method: "PATCH", body });
 export const fetchProfile = (username: string) => api<PublicProfile>(userPath(username));

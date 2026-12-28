@@ -1,4 +1,10 @@
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/useAuth";
 import { mergePages } from "@/features/posts/mergePages";
 import {
@@ -8,6 +14,7 @@ import {
   setFollow,
   updateMe,
   uploadAvatar,
+  type Me,
   type Profile,
 } from "./api";
 
@@ -47,12 +54,16 @@ export const useFollow = (username: string) => {
   });
 };
 
+// Merged, not replaced: the update response has no isAdmin.
+export const keepInMe = (client: QueryClient, uid: string | undefined, profile: Profile) =>
+  client.setQueryData<Me>(["private", "me", uid], (me) => me && { ...me, ...profile });
+
 // A new name or photo shows on posts and comments too, so those are asked for again.
 const useApplyProfile = () => {
   const client = useQueryClient();
   const uid = useAuth().user?.uid;
   return (profile: Profile) => {
-    client.setQueryData(["private", "me", uid], profile);
+    keepInMe(client, uid, profile);
     for (const key of ["profile", "posts", "comments"]) client.invalidateQueries({ queryKey: [key] });
     client.invalidateQueries({ queryKey: ["private", "wishlist"] });
   };
