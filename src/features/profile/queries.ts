@@ -5,13 +5,16 @@ import {
   useQueryClient,
   type QueryClient,
 } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { useAuth } from "@/features/auth/useAuth";
 import { mergePages } from "@/features/posts/mergePages";
 import {
+  blockUser,
   fetchMe,
   fetchProfile,
   fetchUserPosts,
   setFollow,
+  unblockUser,
   updateMe,
   uploadAvatar,
   type Me,
@@ -53,6 +56,28 @@ export const useFollow = (username: string) => {
     },
   });
 };
+
+// A block hides each side from the other everywhere, so whatever may show them is asked for again.
+export const blockMutation = (client: QueryClient, username: string) => ({
+  mutationFn: (block: boolean) => (block ? blockUser(username) : unblockUser(username)),
+  onSuccess: () => {
+    // Off screen it is dropped, not just marked old, so it cannot flash up before the reload.
+    client.removeQueries({ queryKey: ["posts"], type: "inactive" });
+    client.removeQueries({ queryKey: ["comments"], type: "inactive" });
+    client.removeQueries({ queryKey: ["private", "wishlist"] });
+    client.invalidateQueries({ queryKey: ["posts"] });
+    client.invalidateQueries({ queryKey: ["comments"] });
+    return client.invalidateQueries({ queryKey: ["profile"] });
+  },
+  onError: (error: Error) => {
+    toast.error(error.message);
+  },
+});
+
+export const useBlock = (username: string) => useMutation(blockMutation(useQueryClient(), username));
+
+export const blockedMessage = (blockedByMe: boolean) =>
+  blockedByMe ? "You blocked this user" : "This profile isn't available";
 
 // Merged, not replaced: the update response has no isAdmin.
 export const keepInMe = (client: QueryClient, uid: string | undefined, profile: Profile) =>
