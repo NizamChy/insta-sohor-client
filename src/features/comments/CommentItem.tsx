@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useAuth } from "@/features/auth/useAuth";
+import { ReportMenu } from "@/features/reports/ReportMenu";
 import { formatDate } from "@/lib/formatDate";
 import type { Comment } from "./api";
 import { useDeleteComment } from "./queries";
@@ -41,6 +42,7 @@ export const CommentItem = ({ comment, ownPost = false }: { comment: Comment; ow
           }
         />
       )}
+      {!comment.isMine && <ReportMenu targetType="comment" targetId={comment._id} />}
     </Card>
   );
 };
