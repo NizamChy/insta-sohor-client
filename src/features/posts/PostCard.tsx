@@ -7,6 +7,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { ReportMenu } from "@/features/reports/ReportMenu";
 import { formatDate } from "@/lib/formatDate";
 import { LikeButton } from "./LikeButton";
 import { useDeletePost } from "./queries";
@@ -77,6 +78,7 @@ export const PostCard = ({
               <DeleteButton postId={postId} />
             </div>
           )}
+          {!post.isMine && <ReportMenu targetType="post" targetId={postId} />}
         </div>
 
         {post.text && (

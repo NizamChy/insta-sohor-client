@@ -91,6 +91,13 @@ export const Navbar = () => {
                     Profile
                   </NavLink>
                 </DropdownMenuItem>
+                {me?.isAdmin && (
+                  <DropdownMenuItem asChild className="p-0">
+                    <NavLink to="/admin" className={linkClass}>
+                      Admin
+                    </NavLink>
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuItem className="text-destructive" onSelect={() => logOut().catch(console.error)}>
                   Log out
                 </DropdownMenuItem>
