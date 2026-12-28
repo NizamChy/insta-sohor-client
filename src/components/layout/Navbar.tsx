@@ -1,5 +1,6 @@
 import { Menu } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
+import { NavbarSearch } from "@/components/layout/NavbarSearch";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -62,7 +63,10 @@ export const Navbar = () => {
           ))}
         </ul>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        {/* People search is for signed-in users only. */}
+        {user && <NavbarSearch className="ml-auto lg:ml-0" />}
+
+        <div className={cn("flex items-center gap-2 lg:ml-0", !user && "ml-auto")}>
           {!user && !loading && (
             <>
               <Button asChild size="sm">
