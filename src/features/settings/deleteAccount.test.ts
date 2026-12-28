@@ -87,7 +87,13 @@ test.each([
     "google.com",
     reauthenticateWithPopup,
     "auth/popup-closed-by-user",
-    "Something went wrong. Please try again.",
+    "The sign-in window was closed before you finished. Please try again.",
+  ],
+  [
+    "google.com",
+    reauthenticateWithPopup,
+    "auth/popup-blocked",
+    "Your browser blocked the sign-in window. Allow pop-ups for this site and try again.",
   ],
   ["password", reauthenticateWithCredential, "auth/invalid-credential", "Wrong email or password."],
 ])("a failed %s confirmation deletes nothing", async (providerId, reauth, code, message) => {

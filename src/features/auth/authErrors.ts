@@ -7,6 +7,8 @@ const MESSAGES: Record<string, string> = {
   "auth/weak-password": "Please choose a stronger password.",
   "auth/too-many-requests": "Too many attempts. Please wait a little and try again.",
   "auth/network-request-failed": "Network problem. Check your connection and try again.",
+  "auth/popup-closed-by-user": "The sign-in window was closed before you finished. Please try again.",
+  "auth/popup-blocked": "Your browser blocked the sign-in window. Allow pop-ups for this site and try again.",
 };
 
 export const authMessage = (error: unknown) =>
