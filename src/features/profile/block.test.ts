@@ -32,6 +32,7 @@ test.each([
   vi.mocked(api).mockResolvedValue({ ok: true });
   client.setQueryData(["posts", "list", "u1", "all", ""], { pages: [] });
   client.setQueryData(["private", "wishlist", "u1"], []);
+  client.setQueryData(["users", "search", "u1", "rahim"], { users: [], total: 0 });
 
   await run(block);
 
@@ -40,6 +41,7 @@ test.each([
   // What is not on screen is dropped, so a blocked person's posts cannot flash back.
   expect(client.getQueryData(["posts", "list", "u1", "all", ""])).toBeUndefined();
   expect(client.getQueryData(["private", "wishlist", "u1"])).toBeUndefined();
+  expect(client.getQueryData(["users", "search", "u1", "rahim"])).toBeUndefined();
   expect(remove).toHaveBeenCalled();
 });
 

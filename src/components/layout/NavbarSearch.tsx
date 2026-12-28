@@ -37,10 +37,11 @@ export const NavbarSearch = ({ className }: { className?: string }) => {
     if (event.key !== "Escape" || !open) return;
     // Otherwise the browser also empties a search box.
     event.preventDefault();
-    setOpen(false);
-    // The icon only exists on a small screen; on a wide one the focus stays where it was.
+    // Focus moves before closing: focusing the box opens the list, so the close must come last.
+    // The icon only exists on a small screen.
     if (toggle.current?.offsetParent) toggle.current.focus();
     else input.current?.focus();
+    setOpen(false);
   };
 
   const select = () => {

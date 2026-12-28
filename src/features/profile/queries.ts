@@ -65,6 +65,8 @@ export const blockMutation = (client: QueryClient, username: string) => ({
     client.removeQueries({ queryKey: ["posts"], type: "inactive" });
     client.removeQueries({ queryKey: ["comments"], type: "inactive" });
     client.removeQueries({ queryKey: ["private", "wishlist"] });
+    // The navbar box keeps watching its last search, so an old answer is dropped, not marked old.
+    client.removeQueries({ queryKey: ["users", "search"] });
     client.invalidateQueries({ queryKey: ["posts"] });
     client.invalidateQueries({ queryKey: ["comments"] });
     return client.invalidateQueries({ queryKey: ["profile"] });
