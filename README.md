@@ -1,6 +1,6 @@
 # Insta Sohor — Web Client
 
-A social web app where people share posts with a photo, comment on each other's posts and save the ones they like.
+A social web app where people share posts with a photo, follow each other, comment on posts and save the ones they like.
 
 **Live:** https://insta-sohor.web.app · **API:** [insta-sohor-server](https://github.com/NizamChy/insta-sohor-server)
 
@@ -12,7 +12,11 @@ A social web app where people share posts with a photo, comment on each other's 
 - Follow people and see their posts in a Following tab
 - Save posts to a wishlist
 - Search posts, load more as you go
+- Find people by name or username from the navbar
 - Profiles: a username, bio and photo, with a public page at `/u/username`
+- Report a post, comment or profile; the admin reviews reports at `/admin`
+- Block people: neither side sees the other's posts, comments or profile
+- Delete your account and everything in it from Settings
 - Responsive layout for phone, tablet and desktop, with loading, empty and error states
 
 ## Tech stack
@@ -90,7 +94,11 @@ src/
 │   ├── comments/
 │   ├── wishlist/
 │   ├── profile/
-│   └── feed/
+│   ├── feed/
+│   ├── search/      People search
+│   ├── reports/     Report dialog and menu
+│   ├── moderation/  Admin page for reports
+│   └── settings/    Account deletion
 ├── components/
 │   ├── ui/        Reusable building blocks: button, form field, dialog, states
 │   └── layout/    Navbar, footer, not-found page
@@ -106,14 +114,24 @@ firebase deploy --only hosting
 
 ## Roadmap
 
-Live today: profiles, photo and text posts, likes, comments, follow and a Following feed.
+Live today:
+
+- Profiles, photo and text posts, likes, comments, follow and a Following feed
+- **Safety:** report posts, comments and profiles; a moderation page for the admin; block people
+- **Account:** delete your own account with everything in it
+- **Finding people:** search by name or username
 
 Planned next, in this order:
 
-1. **Safety:** report posts, comments and profiles; a moderation page for the admin; block people.
-2. **Privacy and account:** privacy policy and terms; delete your own account with everything in it.
-3. **Finding people:** search by name or username; follow straight from a post.
-4. **Notifications:** likes, comments and new followers.
+1. **Privacy policy and terms:** public pages, linked from the footer and the sign-up form.
+2. **Follow from a post:** a follow button next to the author's name, without opening the profile.
+3. **Notifications:** likes, comments and new followers.
+
+Later, not scheduled yet:
+
+- Private accounts, with follow requests to approve
+- Suspend or ban an account from the moderation page
+- A full results page for people search
 
 ## Author
 
